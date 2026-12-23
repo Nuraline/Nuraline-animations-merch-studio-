@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nuraline animations merch studio</title>
+    <style>
+        /* =========================================================
+           1. НЕОН-КҮЛГІН ДИЗАЙН ЖҮЙЕСІ ЖӘНЕ БЕЙІМДІЛІК
+           ========================================================= */
+        :root {
+            --bg-main: #0b0714;
+            --bg-panel: #140e24;
+            --bg-card: #1c1433;
+            --bg-soft: #261b45;
+            --text-main: #f5f3ff;
+            --text-muted: #a79bc9;
+            --accent: #9333ea;
+            --accent-neon: #c084fc;
+            --accent-pink: #f472b6;
+            --accent-cyan: #22d3ee;
+            --border: rgba(192, 132, 252, 0.24);
+            --border-strong: rgba(192, 132, 252, 0.55);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-glow: 0 0 24px rgba(147, 51, 234, 0.28);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(147, 51, 234, 0.22), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.14), transparent 32%),
+                var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        /* ЖОҒАРҒЫ ПАНЕЛЬ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(11, 7, 20, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255, 234, 0, 0.35);
+        }
+
+        .brand h1 {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-neon);
+            background: rgba(147, 51, 234, 0.16);
+            border: 1px solid var(--border-strong);
+            padding: 5px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex-shrink: 0;
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            border-color: var(--accent-neon);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            border-color: var(--accent-neon);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* НЕГІЗГІ АЙМАҚ */
+        main {
+            padding: 18px 0 42px;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 960px) {
+            .workspace-grid {
+                grid-template-columns: 1.22fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .stage-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stage-header h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stage-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 560 / 480;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid var(--border-strong);
+            background: #120c21;
+            touch-action: none;
+            user-select: none;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+        }
+
+        #studioCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #studioCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* БАСҚАРУ БАТЫРМАЛАРЫ */
+        .upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            transition: all 0.18s ease;
+        }
+
+        .btn-pill:hover {
+            border-color: var(--accent-neon);
+            background: var(--bg-soft);
+        }
+
+        .btn-pill.active {
+            background: var(--accent);
+            border-color: var(--accent-neon);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(147, 51, 234, 0.45);
+        }
+
+        .btn-pill.lamp-on {
+            background: rgba(250, 204, 21, 0.15);
+            border-color: #facc15;
+            color: #fde047;
+        }
+
+        .btn-pill.lamp-off {
+            background: rgba(168, 85, 247, 0.28);
+            border-color: #c084fc;
+            color: #f5f3ff;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+        }
+
+        .btn-pill.danger {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #fca5a5;
+        }
+
+        /* БАПТАУЛАР ПАНЕЛІ */
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-block {
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(192, 132, 252, 0.14);
+        }
+
+        .option-block:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .option-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--accent-neon);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .opt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 7px;
+        }
+
+        .opt-btn {
+            padding: 8px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            transition: all 0.18s ease;
+        }
+
+        .opt-btn span {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--accent-neon);
+            background: var(--bg-soft);
+        }
+
+        .opt-btn.active {
+            border-color: var(--accent-neon);
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.38), rgba(168, 85, 247, 0.2));
+            color: #fff;
+            box-shadow: 0 0 12px rgba(147, 51, 234, 0.3);
+        }
+
+        .opt-btn.active span {
+            color: #e9d5ff;
+        }
+
+        /* СТИКЕР ПАК ТІЗІМІ */
+        .sticker-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .sticker-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+        }
+
+        .sticker-item.active {
+            border-color: var(--accent-neon);
+            background: rgba(147, 51, 234, 0.24);
+        }
+
+        .sticker-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+            text-align: left;
+        }
+
+        .sticker-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            flex-shrink: 0;
+        }
+
+        .sticker-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 700;
+        }
+
+        /* СЛАЙДЕР */
+        .range-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+
+        .range-wrap input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-neon);
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .range-val {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-neon);
+            min-width: 44px;
+            text-align: right;
+        }
+
+        /* ТҮСТЕР */
+        .swatch-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .swatch-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .swatch-btn.active {
+            transform: scale(1.15);
+            border-color: #fff;
+            box-shadow: 0 0 14px #fff;
+        }
+
+        /* КЛИЕНТ ЕСКЕРТПЕСІ */
+        .note-card {
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+
+        .note-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-neon);
+            margin-bottom: 8px;
+        }
+
+        .note-input {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(11, 7, 20, 0.72);
+            color: var(--text-main);
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            line-height: 1.45;
+            outline: none;
+        }
+
+        .note-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .note-input:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2);
+        }
+
+        /* БАҒА КАЛЬКУЛЯТОРЫ */
+        .price-card {
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.18), rgba(244, 114, 182, 0.1));
+            border: 1px solid var(--border-strong);
+        }
+
+        .price-card h3 {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--accent-neon);
+            margin-bottom: 8px;
+        }
+
+        .price-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .price-total {
+            margin-top: 9px;
+            padding-top: 9px;
+            border-top: 1px dashed var(--border-strong);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .price-total .sum {
+            font-size: 20px;
+            color: #e879f9;
+            text-shadow: 0 0 14px rgba(232, 121, 249, 0.45);
+        }
+
+        /* ТӨМЕНГІ ЭКСПОРТ ПАНЕЛІ */
+        .action-bar {
+            margin-top: 18px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-card);
+        }
+
+        @media (min-width: 700px) {
+            .action-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .action-btns {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            padding: 11px 18px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+            box-shadow: 0 4px 18px rgba(147, 51, 234, 0.45);
+        }
+
+        .btn-secondary {
+            padding: 11px 18px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-neon);
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+        }
+
+        .slot-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #2e1065;
+            color: #fff;
+            border: 1px solid var(--accent-neon);
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-glow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-logo" aria-hidden="true">
+                        <!-- Nuraline animations merch studio Inline SVG Logo -->
+                        <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="0" width="100" height="100" rx="22" fill="#5b2e91"/>
+                            <text x="51" y="76" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="68" fill="#ffea00" text-anchor="middle">N</text>
+                            <path d="M 27 42 C 36 58, 52 80, 74 78 C 85 77, 89 68, 82 59 C 81 66, 76 72, 68 72 C 53 72, 41 53, 33 38 Z" fill="#ff8c00"/>
+                            <polygon points="27,18 32,29 44,30 35,38 38,50 27,43 16,50 19,38 10,30 22,29" fill="#ffea00" stroke="#ff8c00" stroke-width="3.2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Nuraline animations merch studio</h1>
+                        <p>Интерактивті мерч конструкторы</p>
+                    </div>
+                </div>
+                <span class="status-badge">100% дербес</span>
+            </div>
+
+            <nav class="tabs" aria-label="Бөлімдер">
+                <button type="button" class="tab-btn active" data-tab="keychain">Брелок</button>
+                <button type="button" class="tab-btn" data-tab="sticker">Стикер</button>
+                <button type="button" class="tab-btn" data-tab="stand">Стойка</button>
+                <button type="button" class="tab-btn" data-tab="spring">Серіппе</button>
+                <button type="button" class="tab-btn" data-tab="badge">Төс белгі</button>
+                <button type="button" class="tab-btn" data-tab="bracelet">Білезік</button>
+                <button type="button" class="tab-btn" data-tab="magnet">Магнит</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="studioView">
+            <div class="workspace-grid">
+                <!-- СОЛ ЖАҚ: CANVAS -->
+                <div class="card">
+                    <div class="stage-header">
+                        <div>
+                            <h2 id="stageTitle">Плюшевый канва брелок</h2>
+                            <p id="stageHint">Брелокты сүйреп жылжытыңыз. Шамды сөндіріп, жанатын аксессуарды тексеріңіз.</p>
+                        </div>
+                        <div id="stageExtraBtns" class="stage-toolbar"></div>
+                    </div>
+
+                    <div class="canvas-wrap">
+                        <canvas id="studioCanvas" width="560" height="480"></canvas>
+                    </div>
+
+                    <div class="upload-row">
+                        <input type="file" id="designUpload" accept="image/*" hidden>
+                        <button type="button" id="uploadTriggerBtn" class="btn-pill">🖼️ Өз дизайнымды жүктеу</button>
+                        <button type="button" id="clearDesignBtn" class="btn-pill danger" style="display:none;">✕ Суретті өшіру</button>
+                        <span id="uploadStatus" style="font-size:11.5px;color:var(--text-muted);"></span>
+                    </div>
+                </div>
+
+                <!-- ОҢ ЖАҚ: БАПТАУЛАР + ЕСКЕРТПЕ + БАҒА -->
+                <div class="card">
+                    <div id="optionsContainer" class="options-stack"></div>
+
+                    <div class="note-card">
+                        <label for="clientNoteInput" class="note-label">Клиент ескертпесі (түсі, өлшемі, қосымша тілек):</label>
+                        <textarea
+                            id="clientNoteInput"
+                            class="note-input"
+                            placeholder="Қосымша тілегіңізді осында жазыңыз..."
+                        ></textarea>
+                    </div>
+
+                    <div class="price-card">
+                        <h3>Баға калькуляторы (₸)</h3>
+                        <div id="priceBreakdown" class="price-list"></div>
+                        <div class="price-total">
+                            <span>Жалпы баға</span>
+                            <span id="totalPriceValue" class="sum">1 200 ₸</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div>
+                    <h3 style="font-size:14px;font-weight:800;color:#fff;">Нәтижені сақтау</h3>
+                    <p id="exportFileHint" style="font-size:12px;color:var(--text-muted);">Файл: nuraline-brelok.png</p>
+                </div>
+                <div class="action-btns">
+                    <button type="button" id="copyOrderBtn" class="btn-secondary">Тапсырыс мәтінін көшіру</button>
+                    <button type="button" id="downloadPngBtn" class="btn-primary">PNG жүктеу</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite">Дайын!</div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+               1. ДЕРЕКТЕР ЖӘНЕ НАҚТЫ БАҒАЛАР
+               ========================================================= */
+            const DATA = {
+                keychain: {
+                    basePrice: 1200,
+                    coupleBasePrice: 2600,
+                    fileName: 'nuraline-brelok.png',
+                    title: 'Плюшевый канва брелок',
+                    hint: 'Брелокты сүйреп жылжытыңыз. Шамды сөндіріп, жанатын аксессуарды тексеріңіз.',
+                    modes: [
+                        { id: 'single', label: 'Жеке брелок', price: 1200 },
+                        { id: 'couple', label: 'Жұп брелок', price: 2600 }
+                    ],
+                    shapes: [
+                        { id: 'circle', label: 'Дөңгелек', price: 0 },
+                        { id: 'heart', label: 'Жүрек', price: 0 },
+                        { id: 'square', label: 'Төртбұрыш', price: 0 },
+                        { id: 'character', label: 'Кейіпкер пішіні', price: 350 }
+                    ],
+                    chains: [
+                        { id: 'heart', label: 'Жүрек карабин', price: 250 },
+                        { id: 'metal_chain', label: 'Металл сақиналы тізбек', price: 200 },
+                        { id: 'bead_chain', label: 'Түрлі-түсті моншақ тізбек', price: 300 },
+                        { id: 'color_ring', label: 'Түсті карабин/сақина', price: 250 },
+                        { id: 'star_carabiner', label: 'Жұлдыз карабин', price: 280 }
+                    ],
+                    charms: [
+                        { id: 'none', label: 'Жоқ', price: 0 },
+                        { id: 'pompon', label: 'Үлпілдек шар/помпон', price: 200 },
+                        { id: 'metal_star', label: 'Жұлдызша', price: 180 },
+                        { id: 'headphones', label: 'Құлаққап', price: 220 },
+                        { id: 'fan', label: 'Күлгін желпуіш', price: 250 },
+                        { id: 'tassel', label: 'Шашақ/кисточка', price: 180 },
+                        { id: 'bell', label: 'Қоңырау', price: 200 }
+                    ],
+                    glowItems: [
+                        { id: 'none', label: 'Жоқ', price: 0 },
+                        { id: 'lantern', label: 'Кішкентай шам', price: 350 },
+                        { id: 'orb_round', label: 'Жарқыраған түрлі-түсті шар', price: 300 }
+                    ],
+                    glowColors: [
+                        { id: '#a855f7', label: 'Күлгін' },
+                        { id: '#22d3ee', label: 'Көгілдір' },
+                        { id: '#f472b6', label: 'Қызғылт' },
+                        { id: '#facc15', label: 'Сары' },
+                        { id: '#4ade80', label: 'Жасыл' }
+                    ]
+                },
+                sticker: {
+                    singleBasePrice: 300,
+                    packPrices: {
+                        5: 700,
+                        6: 840,
+                        7: 980,
+                        8: 1120,
+                        9: 1260,
+                        10: 1400
+                    },
+                    minPack: 5,
+                    maxPack: 10,
+                    fileName: 'nuraline-sticker.png',
+                    title: 'Стикерлер (Жеке / Жинақ)',
+                    hint: 'Жеке стикер немесе 5–10 жинақ таңдаңыз. 4 қағаз түрі дизайнның бетіне анық түседі.',
+                    papers: [
+                        { id: 'stars', label: 'Stars (жұлдызшалар)', price: 0 },
+                        { id: 'dots', label: 'Dots (нүктелер)', price: 0 },
+                        { id: 'rainbow', label: 'Rainbow (кемпірқосақ)', price: 0 },
+                        { id: 'broken', label: 'Broken Glass (сынған әйнек)', price: 0 }
+                    ],
+                    bgs: [
+                        { id: 'notebook', label: 'Кітапша беті' },
+                        { id: 'bag', label: 'Сөмке' }
+                    ]
+                },
+                stand: {
+                    basePrice: 3000,
+                    withStarsPrice: 3500,
+                    fileName: 'nuraline-romb-stoika.png',
+                    title: 'Ромб стойка (7×7 см)',
+                    hint: 'Төменнен түрлі түсті жұлдыз қосып, стойканың жанына немесе үстіне сүйреп жабыстырыңыз.',
+                    frames: [
+                        { id: 'black', label: 'Қара ромб 7×7 см', price: 0 }
+                    ],
+                    starColors: [
+                        { id: '#ffea00', label: 'Сары' },
+                        { id: '#22d3ee', label: 'Көгілдір' },
+                        { id: '#f472b6', label: 'Қызғылт' },
+                        { id: '#c084fc', label: 'Күлгін' },
+                        { id: '#4ade80', label: 'Жасыл' },
+                        { id: '#ff8c00', label: 'Қызғылт сары' }
+                    ]
+                },
+                spring: {
+                    basePrice: 1400,
+                    fileName: 'nuraline-serippe.png',
+                    title: 'Серіппе-мерч',
+                    hint: 'Серіппені оңға, солға немесе төмен сырғытып жіберіңіз — ол шын серіппе сияқты серпіледі.',
+                    types: [
+                        { id: 'stand', label: 'Серіппелі стойка', price: 0 },
+                        { id: 'clip', label: 'Шашқа арналған қыстырғыш', price: 200 }
+                    ],
+                    modes: [
+                        { id: 'vertical', label: 'Тік тұрғызу' },
+                        { id: 'horizontal', label: 'Көлденең жатқызу' }
+                    ]
+                },
+                badge: {
+                    basePrice: 300,
+                    fileName: 'nuraline-tosbelgi.png',
+                    title: 'Төс белгі (значок)',
+                    hint: 'Дөңгелек ішінде дизайнды сүйреп қозғалтыңыз, ал төменнен кішірейтіп/үлкейтіңіз.',
+                    coatings: [
+                        { id: 'gloss', label: 'Жылтыр', price: 0 },
+                        { id: 'matte', label: 'Матовый', price: 100 },
+                        { id: 'heart', label: 'Жүрек', price: 250 },
+                        { id: 'sand_star', label: 'Құм жұлдыз', price: 400 }
+                    ]
+                },
+                bracelet: {
+                    basePrice: 1200,
+                    slotPrice: 200,
+                    fileName: 'nuraline-bilezik.png',
+                    title: 'Ақ иілгіш білезік',
+                    hint: '1-ден 5-ке дейінгі дизайнды галереядан жүктеп, ақ білезікке орналастырыңыз.'
+                },
+                magnet: {
+                    singlePrice: 600,
+                    packPrice: 2400,
+                    packCount: 4,
+                    fileName: 'nuraline-magnit.png',
+                    title: 'Магнит мерч',
+                    hint: 'Жеке магнит (600 ₸) немесе 4 магнит жинағын (2 400 ₸) таңдап, тоңазытқышқа орналастырыңыз.',
+                    fridges: [
+                        { id: 'white', label: 'Ақ' },
+                        { id: 'gray', label: 'Сұр металл' },
+                        { id: 'pastel', label: 'Пастель' }
+                    ]
+                }
+            };
+
+            /* =========================================================
+               2. ҚОСЫМША КҮЙІ (STATE)
+               ========================================================= */
+            const state = {
+                tab: 'keychain',
+                uploadedImg: null,
+                uploadedName: '',
+                dieCutCanvas: null,
+                x: 280,
+                y: 220,
+                scale: 1.0,
+                clientNote: '',
+                kc: {
+                    mode: 'single',
+                    shape: 'character',
+                    chain: 'heart',
+                    charm: 'pompon',
+                    glowItem: 'orb_round',
+                    glowColor: '#a855f7',
+                    lampOn: true,
+                    separated: false,
+                    sepProgress: 0,
+                    leftImg: null,
+                    leftName: '',
+                    leftDieCut: null,
+                    rightImg: null,
+                    rightName: '',
+                    rightDieCut: null
+                },
+                sticker: {
+                    mode: 'single',
+                    paper: 'stars',
+                    bg: 'notebook',
+                    packCount: 5,
+                    activeIndex: 0,
+                    items: [],
+                    single: {
+                        name: 'Жеке стикер',
+                        img: null,
+                        dieCut: null,
+                        dataUrl: '',
+                        x: 280,
+                        y: 235,
+                        scale: 1.15
+                    }
+                },
+                stand: {
+                    frame: 'black',
+                    darkMode: true,
+                    stars: []
+                },
+                spring: {
+                    type: 'stand',
+                    mode: 'vertical',
+                    bendX: 0,
+                    compressY: 0,
+                    velX: 0,
+                    velY: 0
+                },
+                badge: {
+                    coating: 'gloss',
+                    offsetX: 0,
+                    offsetY: 0,
+                    zoom: 1.0
+                },
+                bracelet: {
+                    slots: 3,
+                    activeSlot: 0,
+                    images: [null, null, null, null, null],
+                    names: ['', '', '', '', '']
+                },
+                magnet: {
+                    mode: 'single',
+                    fridge: 'white',
+                    activeIndex: 0,
+                    items: [
+                        { name: 'Магнит #1', img: null, dieCut: null, dataUrl: '', x: 280, y: 235, scale: 1.0 },
+                        { name: 'Магнит #2', img: null, dieCut: null, dataUrl: '', x: 205, y: 175, scale: 0.72 },
+                        { name: 'Магнит #3', img: null, dieCut: null, dataUrl: '', x: 355, y: 175, scale: 0.72 },
+                        { name: 'Магнит #4', img: null, dieCut: null, dataUrl: '', x: 205, y: 315, scale: 0.72 }
+                    ]
+                }
+            };
+
+            const canvas = document.getElementById('studioCanvas');
+            const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+            const CW = 560;
+            const CH = 480;
+            let animFrameId = null;
+            let springLoopId = null;
+            let coupleLoopId = null;
+
+            /* =========================================================
+               3. КӨМЕКШІ ФУНКЦИЯЛАР
+               ========================================================= */
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+            }
+
+            function formatPrice(val) {
+                return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+            }
+
+            function roundRectPath(c, x, y, w, h, r) {
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+            }
+
+            function heartPath(c, cx, cy, size) {
+                c.beginPath();
+                c.moveTo(cx, cy + size * 0.65);
+                c.bezierCurveTo(cx - size * 1.15, cy + size * 0.05, cx - size * 0.95, cy - size * 0.8, cx, cy - size * 0.25);
+                c.bezierCurveTo(cx + size * 0.95, cy - size * 0.8, cx + size * 1.15, cy + size * 0.05, cx, cy + size * 0.65);
+                c.closePath();
+            }
+
+            function starPath(c, cx, cy, outerR, innerR, rotOffset = 0) {
+                let rot = (Math.PI / 2) * 3 + rotOffset;
+                const step = Math.PI / 5;
+                c.beginPath();
+                c.moveTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                for (let i = 0; i < 5; i++) {
+                    c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                    rot += step;
+                    c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+                    rot += step;
+                }
+                c.closePath();
+            }
+
+            function characterPath(c, cx, cy, scale = 1) {
+                const s = scale;
+                c.beginPath();
+                c.moveTo(cx, cy - 78 * s);
+                c.bezierCurveTo(cx + 56 * s, cy - 78 * s, cx + 68 * s, cy - 26 * s, cx + 50 * s, cy + 6 * s);
+                c.quadraticCurveTo(cx + 80 * s, cy + 26 * s, cx + 68 * s, cy + 54 * s);
+                c.quadraticCurveTo(cx + 50 * s, cy + 60 * s, cx + 40 * s, cy + 40 * s);
+                c.lineTo(cx + 36 * s, cy + 74 * s);
+                c.quadraticCurveTo(cx + 16 * s, cy + 84 * s, cx + 2 * s, cy + 68 * s);
+                c.lineTo(cx - 2 * s, cy + 68 * s);
+                c.quadraticCurveTo(cx - 16 * s, cy + 84 * s, cx - 36 * s, cy + 74 * s);
+                c.lineTo(cx - 40 * s, cy + 40 * s);
+                c.quadraticCurveTo(cx - 50 * s, cy + 60 * s, cx - 68 * s, cy + 54 * s);
+                c.quadraticCurveTo(cx - 80 * s, cy + 26 * s, cx - 50 * s, cy + 6 * s);
+                c.bezierCurveTo(cx - 68 * s, cy - 26 * s, cx - 56 * s, cy - 78 * s, cx, cy - 78 * s);
+                c.closePath();
+            }
+
+            function buildDieCutSilhouette(img, borderPx = 11) {
+                try {
+                    const size = 200;
+                    const off = document.createElement('canvas');
+                    off.width = size;
+                    off.height = size;
+                    const octx = off.getContext('2d');
+                    const pad = borderPx + 8;
+                    const sc = Math.min((size - pad * 2) / img.width, (size - pad * 2) / img.height);
+                    const dw = img.width * sc;
+                    const dh = img.height * sc;
+                    const dx = (size - dw) / 2;
+                    const dy = (size - dh) / 2;
+
+                    const mask = document.createElement('canvas');
+                    mask.width = size;
+                    mask.height = size;
+                    const mctx = mask.getContext('2d');
+                    for (let i = 0; i < 16; i++) {
+                        const a = (Math.PI * 2 * i) / 16;
+                        mctx.drawImage(img, dx + Math.cos(a) * borderPx, dy + Math.sin(a) * borderPx, dw, dh);
+                    }
+                    mctx.globalCompositeOperation = 'source-in';
+                    mctx.fillStyle = '#ffffff';
+                    mctx.fillRect(0, 0, size, size);
+
+                    octx.drawImage(mask, 0, 0);
+                    octx.drawImage(img, dx, dy, dw, dh);
+                    return off;
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function rowsStartY(count) {
+                const rows = Math.ceil(count / 5);
+                return rows === 1 ? 235 : 165;
+            }
+
+            function createDefaultStickerPack(count) {
+                const cols = 5;
+                const items = [];
+                for (let i = 0; i < count; i++) {
+                    const col = i % cols;
+                    const row = Math.floor(i / cols);
+                    items.push({
+                        id: 'stk_' + i + '_' + Math.random().toString(36).slice(2, 6),
+                        name: `Стикер #${i + 1}`,
+                        img: null,
+                        dieCut: null,
+                        dataUrl: '',
+                        x: 88 + col * 96,
+                        y: rowsStartY(count) + row * 128,
+                        scale: 0.68
+                    });
+                }
+                return items;
+            }
+
+            function ensureStickerPack(targetCount) {
+                const clamped = Math.max(DATA.sticker.minPack, Math.min(DATA.sticker.maxPack, targetCount));
+                state.sticker.packCount = clamped;
+                if (state.sticker.items.length === 0) {
+                    state.sticker.items = createDefaultStickerPack(clamped);
+                } else if (state.sticker.items.length < clamped) {
+                    const cols = 5;
+                    for (let i = state.sticker.items.length; i < clamped; i++) {
+                        const col = i % cols;
+                        const row = Math.floor(i / cols);
+                        state.sticker.items.push({
+                            id: 'stk_' + i + '_' + Math.random().toString(36).slice(2, 6),
+                            name: `Стикер #${i + 1}`,
+                            img: null,
+                            dieCut: null,
+                            dataUrl: '',
+                            x: 88 + col * 96,
+                            y: rowsStartY(clamped) + row * 128,
+                            scale: 0.68
+                        });
+                    }
+                } else if (state.sticker.items.length > clamped) {
+                    state.sticker.items = state.sticker.items.slice(0, clamped);
+                }
+                if (state.sticker.activeIndex >= state.sticker.items.length) {
+                    state.sticker.activeIndex = Math.max(0, state.sticker.items.length - 1);
+                }
+            }
+
+            function drawDesign(c, cx, cy, size, label, customImg = null, offsetX = 0, offsetY = 0) {
+                const img = customImg || state.uploadedImg;
+                if (img) {
+                    const sc = Math.max(size / img.width, size / img.height);
+                    const dw = img.width * sc;
+                    const dh = img.height * sc;
+                    c.drawImage(img, cx + offsetX - dw / 2, cy + offsetY - dh / 2, dw, dh);
+                } else {
+                    const grad = c.createLinearGradient(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
+                    grad.addColorStop(0, '#7c3aed');
+                    grad.addColorStop(1, '#db2777');
+                    c.fillStyle = grad;
+                    c.fillRect(cx - size / 2, cy - size / 2, size, size);
+                    const sx = cx + offsetX * 0.65;
+                    const sy = cy + offsetY * 0.65;
+                    starPath(c, sx, sy - 8, size * 0.28, size * 0.13);
+                    c.fillStyle = '#fde047';
+                    c.fill();
+                    c.strokeStyle = '#ffffff';
+                    c.lineWidth = 2.5;
+                    c.stroke();
+                    c.fillStyle = '#ffffff';
+                    c.font = 'bold 12px sans-serif';
+                    c.textAlign = 'center';
+                    c.fillText(label || 'NURALINE', sx, sy + size * 0.34);
+                }
+            }
+
+            /* =========================================================
+               4. АЙҚЫН СТИКЕР ҚАҒАЗ / ПЛЕНКА ЭФФЕКТТЕРІ (4 ТҮРІ)
+               ========================================================= */
+            function drawHoloOverlay(c, type, x, y, w, h) {
+                c.save();
+                if (type === 'rainbow') {
+                    const g = c.createLinearGradient(x, y, x + w, y + h);
+                    g.addColorStop(0.0, 'rgba(255, 0, 128, 0.56)');
+                    g.addColorStop(0.22, 'rgba(255, 165, 0, 0.52)');
+                    g.addColorStop(0.45, 'rgba(250, 250, 20, 0.48)');
+                    g.addColorStop(0.68, 'rgba(16, 185, 129, 0.52)');
+                    g.addColorStop(0.86, 'rgba(34, 211, 238, 0.56)');
+                    g.addColorStop(1.0, 'rgba(168, 85, 247, 0.60)');
+                    c.fillStyle = g;
+                    c.fillRect(x, y, w, h);
+                    c.globalCompositeOperation = 'screen';
+                    const diag = c.createLinearGradient(x + w, y, x, y + h);
+                    diag.addColorStop(0, 'rgba(255,255,255,0.42)');
+                    diag.addColorStop(0.5, 'rgba(255,255,255,0)');
+                    diag.addColorStop(1, 'rgba(255,255,255,0.35)');
+                    c.fillStyle = diag;
+                    c.fillRect(x, y, w, h);
+                } else if (type === 'stars' || type === 'sand_star') {
+                    const isSand = type === 'sand_star';
+                    const baseGrad = c.createLinearGradient(x, y, x + w, y + h);
+                    baseGrad.addColorStop(0, isSand ? 'rgba(250, 204, 21, 0.22)' : 'rgba(224, 231, 255, 0.22)');
+                    baseGrad.addColorStop(1, isSand ? 'rgba(192, 132, 252, 0.24)' : 'rgba(168, 85, 247, 0.20)');
+                    c.fillStyle = baseGrad;
+                    c.fillRect(x, y, w, h);
+
+                    const count = isSand ? 36 : 24;
+                    const stepX = Math.max(18, w / 5);
+                    const stepY = Math.max(18, h / 5);
+                    for (let i = 0; i < count; i++) {
+                        const gx = i % 5;
+                        const gy = Math.floor(i / 5) % 5;
+                        const jx = ((i * 29) % 13) - 6;
+                        const jy = ((i * 41) % 13) - 6;
+                        const sx = x + stepX * (gx + 0.5) + jx;
+                        const sy = y + stepY * (gy + 0.5) + jy;
+                        const sr = isSand ? (3.5 + (i % 3) * 1.4) : (6.5 + (i % 3) * 3.2);
+                        starPath(c, sx, sy, sr, sr * 0.42, (i % 4) * 0.2);
+                        c.fillStyle = i % 3 === 0 ? '#fde047' : (i % 2 === 0 ? '#ffffff' : '#e0f2fe');
+                        c.fill();
+                        c.lineWidth = 1.2;
+                        c.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+                        c.stroke();
+                    }
+                } else if (type === 'dots') {
+                    const dotGrad = c.createLinearGradient(x, y, x + w, y + h);
+                    dotGrad.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
+                    dotGrad.addColorStop(1, 'rgba(244, 114, 182, 0.16)');
+                    c.fillStyle = dotGrad;
+                    c.fillRect(x, y, w, h);
+
+                    const step = Math.max(11, Math.min(18, w / 9));
+                    for (let gx = x + step * 0.5; gx < x + w; gx += step) {
+                        for (let gy = y + step * 0.5; gy < y + h; gy += step) {
+                            const hue = ((gx - x) * 2.1 + (gy - y) * 1.7) % 360;
+                            c.beginPath();
+                            c.arc(gx, gy, Math.max(2.6, step * 0.24), 0, Math.PI * 2);
+                            c.fillStyle = `hsla(${hue}, 100%, 78%, 0.88)`;
+                            c.fill();
+                            c.lineWidth = 1;
+                            c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                            c.stroke();
+                        }
+                    }
+                } else if (type === 'broken') {
+                    const glassGrad = c.createLinearGradient(x, y, x + w, y + h);
+                    glassGrad.addColorStop(0, 'rgba(226, 232, 240, 0.34)');
+                    glassGrad.addColorStop(0.5, 'rgba(186, 230, 253, 0.16)');
+                    glassGrad.addColorStop(1, 'rgba(245, 208, 254, 0.34)');
+                    c.fillStyle = glassGrad;
+                    c.fillRect(x, y, w, h);
+
+                    const cols = 4, rows = 4;
+                    const cw = w / cols, ch = h / rows;
+                    for (let r = 0; r < rows; r++) {
+                        for (let col = 0; col < cols; col++) {
+                            const px = x + col * cw;
+                            const py = y + r * ch;
+                            const jx = ((r * 7 + col * 13) % 11) - 5;
+                            const jy = ((r * 11 + col * 5) % 11) - 5;
+                            const mx = px + cw * 0.5 + jx;
+                            const my = py + ch * 0.5 + jy;
+
+                            const tris = [
+                                [px, py, px + cw, py, mx, my, 'rgba(255,255,255,0.46)'],
+                                [px + cw, py, px + cw, py + ch, mx, my, 'rgba(186,230,253,0.34)'],
+                                [px + cw, py + ch, px, py + ch, mx, my, 'rgba(240,171,252,0.32)'],
+                                [px, py + ch, px, py, mx, my, 'rgba(254,240,138,0.30)']
+                            ];
+                            tris.forEach(([x1, y1, x2, y2, x3, y3, fill]) => {
+                                c.beginPath();
+                                c.moveTo(x1, y1);
+                                c.lineTo(x2, y2);
+                                c.lineTo(x3, y3);
+                                c.closePath();
+                                c.fillStyle = fill;
+                                c.fill();
+                                c.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                                c.lineWidth = 1.4;
+                                c.stroke();
+                            });
+                        }
+                    }
+                } else if (type === 'heart') {
+                    c.fillStyle = 'rgba(244,114,182,0.52)';
+                    for (let i = 0; i < 10; i++) {
+                        const hx = x + 18 + ((i * 47) % Math.max(20, w - 36));
+                        const hy = y + 18 + ((i * 61) % Math.max(20, h - 36));
+                        heartPath(c, hx, hy, 8);
+                        c.fill();
+                    }
+                } else if (type === 'gloss') {
+                    const gl = c.createLinearGradient(x, y, x + w * 0.85, y + h * 0.85);
+                    gl.addColorStop(0, 'rgba(255,255,255,0.45)');
+                    gl.addColorStop(0.5, 'rgba(255,255,255,0)');
+                    c.fillStyle = gl;
+                    c.fillRect(x, y, w, h);
+                } else if (type === 'matte') {
+                    c.fillStyle = 'rgba(15,23,42,0.22)';
+                    c.fillRect(x, y, w, h);
+                }
+                c.restore();
+            }
+
+            function drawMetalChainLinks(c, x, startY, endY, linkCount = 4) {
+                c.save();
+                const step = (endY - startY) / linkCount;
+                for (let i = 0; i < linkCount; i++) {
+                    const cy = startY + step * i + step / 2;
+                    c.beginPath();
+                    c.ellipse(x, cy, 4.5, Math.max(5.5, step * 0.56), 0, 0, Math.PI * 2);
+                    c.lineWidth = 2.6;
+                    c.strokeStyle = '#e2e8f0';
+                    c.stroke();
+                }
+                c.beginPath();
+                c.arc(x, endY + 2, 5.5, 0, Math.PI * 2);
+                c.lineWidth = 2.4;
+                c.strokeStyle = '#e2e8f0';
+                c.stroke();
+                c.restore();
+            }
+
+            function drawHorizontalChain(c, x1, y1, x2, y2, linkCount = 3) {
+                c.save();
+                c.strokeStyle = '#e2e8f0';
+                c.lineWidth = 2.4;
+                for (let i = 0; i < linkCount; i++) {
+                    const t = (i + 0.5) / linkCount;
+                    const cx = x1 + (x2 - x1) * t;
+                    const cy = y1 + (y2 - y1) * t;
+                    c.beginPath();
+                    c.ellipse(cx, cy, 6, 3.6, Math.atan2(y2 - y1, x2 - x1), 0, Math.PI * 2);
+                    c.stroke();
+                }
+                c.restore();
+            }
+
+            function drawHalfStar(c, cx, cy, outerR, innerR, side) {
+                c.save();
+                c.beginPath();
+                if (side === 'left') c.rect(cx - outerR - 6, cy - outerR - 6, outerR + 6, outerR * 2 + 12);
+                else c.rect(cx, cy - outerR - 6, outerR + 6, outerR * 2 + 12);
+                c.clip();
+
+                starPath(c, cx, cy, outerR, innerR);
+                c.fillStyle = '#f8fafc';
+                c.fill();
+                c.lineWidth = 2.2;
+                c.strokeStyle = '#cbd5e1';
+                c.stroke();
+                c.restore();
+
+                c.save();
+                c.beginPath();
+                c.moveTo(cx, cy - outerR * 0.92);
+                c.lineTo(cx, cy + outerR * 0.62);
+                c.strokeStyle = '#94a3b8';
+                c.lineWidth = 1.6;
+                c.stroke();
+                c.restore();
+            }
+
+            /* =========================================================
+               5. 7 САХНАНЫ СЫЗУ
+               ========================================================= */
+            function renderCanvas(timeMs = performance.now()) {
+                if (!ctx) return;
+                try {
+                    ctx.clearRect(0, 0, CW, CH);
+
+                    if (state.tab === 'keychain') drawKeychain();
+                    else if (state.tab === 'sticker') drawSticker();
+                    else if (state.tab === 'stand') drawStand(timeMs);
+                    else if (state.tab === 'spring') drawSpring();
+                    else if (state.tab === 'badge') drawBadge();
+                    else if (state.tab === 'bracelet') drawBracelet();
+                    else if (state.tab === 'magnet') drawMagnet();
+
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(15, 10, 30, 0.76)';
+                    roundRectPath(ctx, 12, CH - 34, 224, 24, 8);
+                    ctx.fill();
+                    ctx.fillStyle = '#e9d5ff';
+                    ctx.font = 'bold 10.5px sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText('Nuraline animations merch studio', 22, CH - 18);
+                    ctx.restore();
+                } catch (err) {
+                    console.error('Canvas render error:', err);
+                }
+            }
+
+            function drawKeychain() {
+                if (state.kc.mode === 'couple') {
+                    drawCoupleKeychain();
+                    return;
+                }
+
+                const { shape, chain, charm, glowItem, glowColor, lampOn } = state.kc;
+                const x = state.x;
+                const y = state.y + 6;
+                const sc = state.scale;
+                const isDark = !lampOn;
+
+                const bg = ctx.createRadialGradient(CW / 2, CH / 2, 30, CW / 2, CH / 2, 420);
+                if (lampOn) { bg.addColorStop(0, '#2e1f54'); bg.addColorStop(1, '#120c21'); }
+                else { bg.addColorStop(0, '#0f0a1d'); bg.addColorStop(1, '#04020a'); }
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, CW, CH);
+
+                const bodyTopY = y - 72 * sc;
+                const bodyBottomY = y + 72 * sc;
+                const chainTopY = bodyTopY - 46;
+                const chainEndY = bodyTopY - 2;
+
+                ctx.save();
+                ctx.lineWidth = 4.5;
+                if (chain === 'heart') {
+                    heartPath(ctx, x, chainTopY - 22, 21);
+                    ctx.fillStyle = 'rgba(244,114,182,0.28)'; ctx.fill();
+                    ctx.strokeStyle = '#f472b6'; ctx.stroke();
+                } else if (chain === 'star_carabiner') {
+                    starPath(ctx, x, chainTopY - 22, 22, 10.5);
+                    ctx.fillStyle = 'rgba(250,204,21,0.25)'; ctx.fill();
+                    ctx.strokeStyle = '#facc15'; ctx.stroke();
+                } else if (chain === 'bead_chain') {
+                    const colors = ['#f472b6', '#22d3ee', '#facc15', '#a855f7', '#4ade80'];
+                    for (let i = 0; i < 9; i++) {
+                        const ang = Math.PI + (Math.PI * i) / 8;
+                        ctx.beginPath();
+                        ctx.arc(x + Math.cos(ang) * 18, chainTopY - 8 + Math.sin(ang) * 24, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = colors[i % colors.length];
+                        ctx.fill();
+                    }
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(x, chainTopY - 20, 18, 0, Math.PI * 2);
+                    ctx.strokeStyle = chain === 'color_ring' ? '#22d3ee' : '#cbd5e1';
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                drawMetalChainLinks(ctx, x, chainTopY - 2, chainEndY, 4);
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(sc, sc);
+                if (isDark && glowItem !== 'none') {
+                    ctx.shadowColor = glowColor;
+                    ctx.shadowBlur = 24;
+                }
+                if (shape === 'character' && state.dieCutCanvas) {
+                    ctx.drawImage(state.dieCutCanvas, -92, -92, 184, 184);
+                } else {
+                    const makeShape = () => {
+                        if (shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); }
+                        else if (shape === 'heart') heartPath(ctx, 0, 6, 80);
+                        else if (shape === 'square') roundRectPath(ctx, -66, -66, 132, 132, 18);
+                        else characterPath(ctx, 0, 0, 0.94);
+                    };
+                    makeShape();
+                    ctx.fillStyle = '#5b21b6'; ctx.fill();
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = isDark && glowItem !== 'none' ? glowColor : '#c084fc';
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+
+                    ctx.save();
+                    makeShape();
+                    ctx.clip();
+                    drawDesign(ctx, 0, 0, 152, 'CHIBI');
+                    ctx.restore();
+                }
+                ctx.restore();
+
+                const hasCharm = charm !== 'none';
+                const hasGlow = glowItem !== 'none';
+                const attachY = bodyBottomY + 2;
+                const hangY = bodyBottomY + 44;
+
+                if (hasCharm || hasGlow) {
+                    ctx.beginPath();
+                    ctx.arc(x, attachY + 4, 5, 0, Math.PI * 2);
+                    ctx.lineWidth = 2.2;
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.stroke();
+                }
+
+                const charmX = (hasCharm && hasGlow) ? x - 26 : x;
+                const glowX = (hasCharm && hasGlow) ? x + 26 : x;
+
+                if (hasCharm) {
+                    ctx.save();
+                    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x, attachY + 8); ctx.lineTo(charmX, hangY - 13); ctx.stroke();
+
+                    if (charm === 'pompon') {
+                        ctx.beginPath(); ctx.arc(charmX, hangY + 2, 16, 0, Math.PI * 2);
+                        ctx.fillStyle = '#f472b6'; ctx.fill();
+                    } else if (charm === 'metal_star') {
+                        starPath(ctx, charmX, hangY + 2, 15, 7);
+                        ctx.fillStyle = '#e2e8f0'; ctx.fill();
+                    } else if (charm === 'headphones') {
+                        ctx.beginPath(); ctx.arc(charmX, hangY + 2, 11, Math.PI, 0);
+                        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 4; ctx.stroke();
+                    } else if (charm === 'fan') {
+                        ctx.beginPath(); ctx.moveTo(charmX, hangY + 13);
+                        ctx.arc(charmX, hangY + 13, 18, Math.PI * 1.15, Math.PI * 1.85);
+                        ctx.closePath(); ctx.fillStyle = '#a855f7'; ctx.fill();
+                    } else if (charm === 'tassel') {
+                        ctx.fillStyle = '#facc15'; ctx.fillRect(charmX - 5, hangY - 9, 10, 7);
+                        ctx.fillStyle = '#c084fc'; ctx.fillRect(charmX - 8, hangY - 2, 16, 20);
+                    } else if (charm === 'bell') {
+                        ctx.beginPath(); ctx.arc(charmX, hangY + 2, 13, 0, Math.PI * 2);
+                        ctx.fillStyle = '#facc15'; ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                if (hasGlow) {
+                    ctx.save();
+                    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x, attachY + 8); ctx.lineTo(glowX, hangY - 13); ctx.stroke();
+
+                    ctx.shadowColor = glowColor;
+                    ctx.shadowBlur = isDark ? 36 : 12;
+                    ctx.fillStyle = glowColor;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    if (glowItem === 'lantern') {
+                        roundRectPath(ctx, glowX - 10, hangY - 10, 20, 24, 5); ctx.fill(); ctx.stroke();
+                    } else {
+                        ctx.beginPath(); ctx.arc(glowX, hangY + 2, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function drawCoupleKeychain() {
+                const { shape, chain, charm, glowItem, glowColor, lampOn, sepProgress, leftImg, leftDieCut, rightImg, rightDieCut } = state.kc;
+                const isDark = !lampOn;
+                const cy = state.y + 8;
+                const sc = Math.min(0.88, Math.max(0.55, state.scale * 0.78));
+                const spread = 112 + sepProgress * 44;
+                const leftX = CW / 2 - spread;
+                const rightX = CW / 2 + spread;
+
+                const bg = ctx.createRadialGradient(CW / 2, CH / 2, 30, CW / 2, CH / 2, 420);
+                if (lampOn) { bg.addColorStop(0, '#2e1f54'); bg.addColorStop(1, '#120c21'); }
+                else { bg.addColorStop(0, '#0f0a1d'); bg.addColorStop(1, '#04020a'); }
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, CW, CH);
+
+                const drawMiniHardware = (x, bodyTopY) => {
+                    const chainTopY = bodyTopY - 38;
+                    const chainEndY = bodyTopY - 2;
+                    ctx.save();
+                    ctx.lineWidth = 4;
+                    if (chain === 'heart') {
+                        heartPath(ctx, x, chainTopY - 18, 17);
+                        ctx.fillStyle = 'rgba(244,114,182,0.28)'; ctx.fill();
+                        ctx.strokeStyle = '#f472b6'; ctx.stroke();
+                    } else if (chain === 'star_carabiner') {
+                        starPath(ctx, x, chainTopY - 18, 18, 8.5);
+                        ctx.fillStyle = 'rgba(250,204,21,0.25)'; ctx.fill();
+                        ctx.strokeStyle = '#facc15'; ctx.stroke();
+                    } else if (chain === 'bead_chain') {
+                        const colors = ['#f472b6', '#22d3ee', '#facc15', '#a855f7', '#4ade80'];
+                        for (let i = 0; i < 7; i++) {
+                            const ang = Math.PI + (Math.PI * i) / 6;
+                            ctx.beginPath();
+                            ctx.arc(x + Math.cos(ang) * 15, chainTopY - 6 + Math.sin(ang) * 20, 4.2, 0, Math.PI * 2);
+                            ctx.fillStyle = colors[i % colors.length];
+                            ctx.fill();
+                        }
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(x, chainTopY - 16, 15, 0, Math.PI * 2);
+                        ctx.strokeStyle = chain === 'color_ring' ? '#22d3ee' : '#cbd5e1';
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                    drawMetalChainLinks(ctx, x, chainTopY - 2, chainEndY, 3);
+                };
+
+                const drawMiniBody = (x, label, customImg, customDieCut) => {
+                    ctx.save();
+                    ctx.translate(x, cy);
+                    ctx.scale(sc, sc);
+                    if (isDark && glowItem !== 'none') {
+                        ctx.shadowColor = glowColor;
+                        ctx.shadowBlur = 22;
+                    }
+                    if (shape === 'character' && customDieCut) {
+                        ctx.drawImage(customDieCut, -92, -92, 184, 184);
+                    } else {
+                        const makeShape = () => {
+                            if (shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); }
+                            else if (shape === 'heart') heartPath(ctx, 0, 6, 80);
+                            else if (shape === 'square') roundRectPath(ctx, -66, -66, 132, 132, 18);
+                            else characterPath(ctx, 0, 0, 0.94);
+                        };
+                        makeShape();
+                        ctx.fillStyle = '#5b21b6'; ctx.fill();
+                        ctx.lineWidth = 4;
+                        ctx.strokeStyle = isDark && glowItem !== 'none' ? glowColor : '#c084fc';
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+
+                        ctx.save();
+                        makeShape();
+                        ctx.clip();
+                        drawDesign(ctx, 0, 0, 152, label, customImg);
+                        ctx.restore();
+                    }
+                    ctx.restore();
+                };
+
+                const drawMiniBottom = (x, bodyBottomY) => {
+                    const hasCharm = charm !== 'none';
+                    const hasGlow = glowItem !== 'none';
+                    if (!hasCharm && !hasGlow) return;
+                    const attachY = bodyBottomY + 2;
+                    const hangY = bodyBottomY + 38;
+                    ctx.beginPath();
+                    ctx.arc(x, attachY + 4, 4.5, 0, Math.PI * 2);
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.stroke();
+
+                    const charmX = (hasCharm && hasGlow) ? x - 20 : x;
+                    const glowX = (hasCharm && hasGlow) ? x + 20 : x;
+
+                    if (hasCharm) {
+                        ctx.save();
+                        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8;
+                        ctx.beginPath(); ctx.moveTo(x, attachY + 7); ctx.lineTo(charmX, hangY - 11); ctx.stroke();
+                        if (charm === 'pompon') {
+                            ctx.beginPath(); ctx.arc(charmX, hangY + 2, 13, 0, Math.PI * 2);
+                            ctx.fillStyle = '#f472b6'; ctx.fill();
+                        } else if (charm === 'metal_star') {
+                            starPath(ctx, charmX, hangY + 2, 13, 6);
+                            ctx.fillStyle = '#e2e8f0'; ctx.fill();
+                        } else if (charm === 'headphones') {
+                            ctx.beginPath(); ctx.arc(charmX, hangY + 2, 9.5, Math.PI, 0);
+                            ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 3.5; ctx.stroke();
+                        } else if (charm === 'fan') {
+                            ctx.beginPath(); ctx.moveTo(charmX, hangY + 11);
+                            ctx.arc(charmX, hangY + 11, 15, Math.PI * 1.15, Math.PI * 1.85);
+                            ctx.closePath(); ctx.fillStyle = '#a855f7'; ctx.fill();
+                        } else if (charm === 'tassel') {
+                            ctx.fillStyle = '#facc15'; ctx.fillRect(charmX - 4, hangY - 7, 8, 6);
+                            ctx.fillStyle = '#c084fc'; ctx.fillRect(charmX - 7, hangY - 1, 14, 16);
+                        } else if (charm === 'bell') {
+                            ctx.beginPath(); ctx.arc(charmX, hangY + 2, 11, 0, Math.PI * 2);
+                            ctx.fillStyle = '#facc15'; ctx.fill();
+                        }
+                        ctx.restore();
+                    }
+                    if (hasGlow) {
+                        ctx.save();
+                        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8;
+                        ctx.beginPath(); ctx.moveTo(x, attachY + 7); ctx.lineTo(glowX, hangY - 11); ctx.stroke();
+                        ctx.shadowColor = glowColor;
+                        ctx.shadowBlur = isDark ? 30 : 10;
+                        ctx.fillStyle = glowColor;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 1.8;
+                        if (glowItem === 'lantern') {
+                            roundRectPath(ctx, glowX - 8, hangY - 8, 16, 20, 4); ctx.fill(); ctx.stroke();
+                        } else {
+                            ctx.beginPath(); ctx.arc(glowX, hangY + 2, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                        }
+                        ctx.restore();
+                    }
+                };
+
+                const bodyTopY = cy - 72 * sc;
+                const bodyBottomY = cy + 72 * sc;
+
+                drawMiniHardware(leftX, bodyTopY);
+                drawMiniBody(leftX, '1-ДИЗАЙН', leftImg, leftDieCut);
+                drawMiniBottom(leftX, bodyBottomY);
+
+                drawMiniHardware(rightX, bodyTopY);
+                drawMiniBody(rightX, '2-ДИЗАЙН', rightImg, rightDieCut);
+                drawMiniBottom(rightX, bodyBottomY);
+
+                const starGap = sepProgress * 22;
+                const starLeftCenter = CW / 2 - starGap;
+                const starRightCenter = CW / 2 + starGap;
+                const starR = 24;
+
+                drawHorizontalChain(ctx, leftX + 64 * sc, cy, starLeftCenter - starR - 4, cy, 2);
+                drawHorizontalChain(ctx, starRightCenter + starR + 4, cy, rightX - 64 * sc, cy, 2);
+
+                ctx.save();
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.arc(starLeftCenter - starR - 1, cy, 4.5, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.arc(starRightCenter + starR + 1, cy, 4.5, 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+
+                drawHalfStar(ctx, starLeftCenter, cy, starR, starR * 0.45, 'left');
+                drawHalfStar(ctx, starRightCenter, cy, starR, starR * 0.45, 'right');
+
+                ctx.save();
+                ctx.fillStyle = 'rgba(15, 10, 30, 0.72)';
+                roundRectPath(ctx, CW / 2 - 86, cy + 44, 172, 22, 11);
+                ctx.fill();
+                ctx.fillStyle = sepProgress > 0.5 ? '#fde047' : '#e9d5ff';
+                ctx.font = 'bold 10.5px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(sepProgress > 0.5 ? 'Магнит ажыратылған' : 'Магнит біріктірілген', CW / 2, cy + 59);
+                ctx.restore();
+            }
+
+            function drawSticker() {
+                const { mode, paper, bg, items, activeIndex, single } = state.sticker;
+                if (bg === 'notebook') {
+                    ctx.fillStyle = '#fffef7'; ctx.fillRect(0, 0, CW, CH);
+                    ctx.strokeStyle = 'rgba(124,58,237,0.16)'; ctx.lineWidth = 1;
+                    for (let gx = 0; gx < CW; gx += 26) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, CH); ctx.stroke(); }
+                    for (let gy = 0; gy < CH; gy += 26) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(CW, gy); ctx.stroke(); }
+                } else {
+                    ctx.fillStyle = '#2d2438'; ctx.fillRect(0, 0, CW, CH);
+                    ctx.fillStyle = '#3f3252'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 4;
+                    roundRectPath(ctx, 70, 88, 420, 330, 28); ctx.fill(); ctx.stroke();
+                }
+
+                const drawSingleStickerEntity = (item, idx, isSelected) => {
+                    const s = 128 * item.scale;
+                    const x0 = item.x - s / 2;
+                    const y0 = item.y - s / 2;
+
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0,0,0,0.32)';
+                    ctx.shadowBlur = 12;
+                    ctx.shadowOffsetY = 5;
+
+                    const off = document.createElement('canvas');
+                    off.width = Math.max(40, Math.ceil(s + 24));
+                    off.height = Math.max(40, Math.ceil(s + 24));
+                    const octx = off.getContext('2d');
+                    const ox = 12, oy = 12;
+
+                    if (item.dieCut) {
+                        octx.drawImage(item.dieCut, ox, oy, s, s);
+                        octx.globalCompositeOperation = 'source-atop';
+                        drawHoloOverlay(octx, paper, ox, oy, s, s);
+                    } else {
+                        roundRectPath(octx, ox, oy, s, s, 20);
+                        octx.fillStyle = '#ffffff';
+                        octx.fill();
+                        octx.save();
+                        roundRectPath(octx, ox + 5, oy + 5, s - 10, s - 10, 16);
+                        octx.clip();
+                        drawDesign(octx, ox + s / 2, oy + s / 2, s - 10, `#${idx + 1}`, item.img);
+                        drawHoloOverlay(octx, paper, ox, oy, s, s);
+                        octx.restore();
+                    }
+
+                    ctx.drawImage(off, x0 - 12, y0 - 12);
+                    ctx.shadowBlur = 0;
+
+                    if (isSelected) {
+                        ctx.strokeStyle = '#9333ea';
+                        ctx.lineWidth = 2.5;
+                        ctx.setLineDash([6, 4]);
+                        roundRectPath(ctx, x0 - 6, y0 - 6, s + 12, s + 12, 18);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+                    ctx.restore();
+                };
+
+                if (mode === 'single') {
+                    const item = single.img ? single : {
+                        ...single,
+                        img: state.uploadedImg,
+                        dieCut: state.dieCutCanvas
+                    };
+                    drawSingleStickerEntity(item, 0, true);
+                } else {
+                    items.forEach((item, idx) => drawSingleStickerEntity(item, idx, idx === activeIndex));
+                }
+            }
+
+            function drawStand(timeMs = performance.now()) {
+                const isDark = state.stand.darkMode;
+                const cx = CW / 2, cy = 220, r = 142;
+
+                const bg = ctx.createRadialGradient(cx, cy, 30, cx, cy, 420);
+                if (isDark) { bg.addColorStop(0, '#1f103d'); bg.addColorStop(1, '#04020a'); }
+                else { bg.addColorStop(0, '#3b2470'); bg.addColorStop(1, '#120b24'); }
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+
+                ctx.fillStyle = '#18181b';
+                roundRectPath(ctx, cx - 64, 368, 128, 34, 14); ctx.fill();
+                ctx.strokeStyle = '#3f3f46';
+                ctx.lineWidth = 2; ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(Math.PI / 4);
+                ctx.fillStyle = '#09090b';
+                roundRectPath(ctx, -r / 1.41, -r / 1.41, r * 1.41, r * 1.41, 14); ctx.fill();
+                ctx.strokeStyle = '#27272a';
+                ctx.lineWidth = 4; ctx.stroke();
+
+                const inner = r * 1.15;
+                ctx.save();
+                roundRectPath(ctx, -inner / 2, -inner / 2, inner, inner, 8);
+                ctx.clip();
+                ctx.rotate(-Math.PI / 4);
+                ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                ctx.fillRect(-160, -160, 320, 320);
+                drawDesign(ctx, state.x - cx, state.y - cy, 182 * state.scale, '7×7 CM');
+                ctx.restore();
+                ctx.restore();
+
+                state.stand.stars.forEach((st, idx) => {
+                    ctx.save();
+                    ctx.translate(st.x, st.y);
+                    ctx.shadowColor = st.color;
+                    ctx.shadowBlur = isDark ? 26 : 10;
+                    const pulse = 0.94 + 0.08 * Math.sin(timeMs * 0.005 + idx);
+                    starPath(ctx, 0, 0, st.size * pulse, st.size * 0.44 * pulse);
+                    ctx.fillStyle = st.color; ctx.fill();
+                    ctx.lineWidth = 1.8; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+                    ctx.restore();
+                });
+            }
+
+            function drawSpring() {
+                const bg = ctx.createRadialGradient(CW / 2, CH / 2, 30, CW / 2, CH / 2, 400);
+                bg.addColorStop(0, '#2a1850'); bg.addColorStop(1, '#0c0817');
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+                const cx = CW / 2;
+                const bx = state.spring.bendX;
+                const cyComp = Math.max(0, state.spring.compressY);
+
+                if (state.spring.type === 'stand') {
+                    if (state.spring.mode === 'vertical') {
+                        const baseY = 385;
+                        const topY = 260 + cyComp * 0.75;
+                        const topX = cx + bx;
+
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.beginPath(); ctx.ellipse(cx, baseY, 42, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+                        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4;
+                        const coils = 6;
+                        for (let i = 0; i < coils; i++) {
+                            const t = i / (coils - 1);
+                            const yCoil = (baseY - 15) - t * Math.max(44, (baseY - 15) - (topY + 12));
+                            const xCoil = cx + bx * Math.pow(t, 1.25);
+                            const tilt = (bx / 95) * 0.35 * t;
+                            ctx.save();
+                            ctx.translate(xCoil, yCoil);
+                            ctx.rotate(tilt);
+                            ctx.beginPath(); ctx.ellipse(0, 0, 18, 7, 0, 0, Math.PI * 2); ctx.stroke();
+                            ctx.restore();
+                        }
+
+                        const s = 152 * state.scale;
+                        ctx.save();
+                        ctx.translate(topX, topY - s / 2);
+                        ctx.rotate(bx * 0.0045);
+                        roundRectPath(ctx, -s / 2, -s / 2, s, s, 20); ctx.clip();
+                        drawDesign(ctx, 0, 0, s, 'SPRING');
+                        ctx.restore();
+                    } else {
+                        const s = 185 * state.scale;
+                        ctx.save();
+                        ctx.translate(cx + bx * 0.5, 245 + cyComp * 0.3);
+                        ctx.transform(1, 0, -0.25 + bx * 0.002, 0.72, 0, 0);
+                        roundRectPath(ctx, -s / 2, -s / 2, s, s, 20);
+                        ctx.fillStyle = '#fff'; ctx.fill();
+                        roundRectPath(ctx, -s / 2 + 5, -s / 2 + 5, s - 10, s - 10, 16); ctx.clip();
+                        drawDesign(ctx, 0, 0, s - 10, 'FLAT');
+                        ctx.restore();
+                    }
+                } else {
+                    const baseY = 345;
+                    const topY = 278 + cyComp * 0.65;
+                    const topX = cx + bx;
+
+                    ctx.fillStyle = '#18181b'; ctx.strokeStyle = '#52525b'; ctx.lineWidth = 2;
+                    roundRectPath(ctx, cx - 95, baseY, 190, 26, 8); ctx.fill(); ctx.stroke();
+
+                    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3.5;
+                    for (let i = 0; i < 4; i++) {
+                        const t = i / 3;
+                        const yCoil = (baseY - 9) - t * Math.max(24, (baseY - 9) - (topY + 6));
+                        const xCoil = cx + bx * Math.pow(t, 1.2);
+                        ctx.save();
+                        ctx.translate(xCoil, yCoil);
+                        ctx.rotate((bx / 95) * 0.4 * t);
+                        ctx.beginPath(); ctx.ellipse(0, 0, 12, 5, 0, 0, Math.PI * 2); ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    const s = 148 * state.scale;
+                    ctx.save();
+                    ctx.translate(topX, topY - s / 2);
+                    ctx.rotate(bx * 0.005);
+                    roundRectPath(ctx, -s / 2, -s / 2, s, s, 20); ctx.clip();
+                    drawDesign(ctx, 0, 0, s, 'CLIP');
+                    ctx.restore();
+                }
+            }
+
+            function drawBadge() {
+                const bg = ctx.createRadialGradient(CW / 2, CH / 2, 30, CW / 2, CH / 2, 400);
+                bg.addColorStop(0, '#2e1a5a'); bg.addColorStop(1, '#090612');
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+
+                const r = 126 * state.scale;
+                const zoom = state.badge.zoom;
+                ctx.save();
+                ctx.beginPath(); ctx.arc(CW / 2, CH / 2, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#1e1b4b'; ctx.fill();
+                ctx.lineWidth = 5; ctx.strokeStyle = '#c084fc'; ctx.stroke();
+                ctx.save();
+                ctx.beginPath(); ctx.arc(CW / 2, CH / 2, r - 4, 0, Math.PI * 2); ctx.clip();
+                drawDesign(ctx, CW / 2, CH / 2, r * 2.2 * zoom, 'BADGE', null, state.badge.offsetX, state.badge.offsetY);
+                drawHoloOverlay(ctx, state.badge.coating, CW / 2 - r, CH / 2 - r, r * 2, r * 2);
+                ctx.restore();
+                ctx.restore();
+            }
+
+            function drawBracelet() {
+                const bg = ctx.createRadialGradient(CW / 2, CH / 2, 30, CW / 2, CH / 2, 400);
+                bg.addColorStop(0, '#2a1850'); bg.addColorStop(1, '#0b0714');
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+
+                const bx = 42, by = 195, bw = CW - 84, bh = 90;
+                roundRectPath(ctx, bx, by, bw, bh, 45);
+                ctx.fillStyle = '#f8fafc'; ctx.fill();
+                ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.stroke();
+
+                const count = state.bracelet.slots;
+                const slotW = (bw - 40) / count;
+                for (let i = 0; i < count; i++) {
+                    const sx = bx + 20 + slotW * i + slotW / 2;
+                    const sy = by + bh / 2;
+                    const size = Math.min(68, slotW - 10) * state.scale;
+                    ctx.save();
+                    ctx.beginPath(); ctx.arc(sx, sy, Math.max(18, size / 2), 0, Math.PI * 2);
+                    ctx.strokeStyle = i === state.bracelet.activeSlot ? '#9333ea' : '#cbd5e1';
+                    ctx.lineWidth = i === state.bracelet.activeSlot ? 3 : 1.5;
+                    ctx.stroke();
+                    ctx.clip();
+
+                    const img = state.bracelet.images[i];
+                    if (img) {
+                        const sc = Math.max(size / img.width, size / img.height);
+                        ctx.drawImage(img, sx - (img.width * sc) / 2, sy - (img.height * sc) / 2, img.width * sc, img.height * sc);
+                    } else {
+                        ctx.fillStyle = '#ede9fe'; ctx.fillRect(sx - 50, sy - 50, 100, 100);
+                        ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+                        ctx.fillText(String(i + 1), sx, sy + 5);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function drawMagnet() {
+                const { mode, fridge, items, activeIndex } = state.magnet;
+                const fg = ctx.createLinearGradient(0, 0, CW, CH);
+                if (fridge === 'white') { fg.addColorStop(0, '#f8fafc'); fg.addColorStop(1, '#e2e8f0'); }
+                else if (fridge === 'gray') { fg.addColorStop(0, '#94a3b8'); fg.addColorStop(1, '#475569'); }
+                else { fg.addColorStop(0, '#e9d5ff'); fg.addColorStop(1, '#bae6fd'); }
+                ctx.fillStyle = fg; ctx.fillRect(0, 0, CW, CH);
+
+                const drawSingleMagnet = (item, idx, isSelected) => {
+                    const s = 152 * item.scale;
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(15,23,42,0.34)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8;
+                    if (item.dieCut) {
+                        ctx.drawImage(item.dieCut, item.x - s / 2, item.y - s / 2, s, s);
+                    } else {
+                        roundRectPath(ctx, item.x - s / 2, item.y - s / 2, s, s, 24);
+                        ctx.fillStyle = '#fff'; ctx.fill();
+                        ctx.save();
+                        roundRectPath(ctx, item.x - s / 2 + 6, item.y - s / 2 + 6, s - 12, s - 12, 20); ctx.clip();
+                        drawDesign(ctx, item.x, item.y, s - 12, mode === 'single' ? 'MAGNET' : `#${idx + 1}`, item.img);
+                        ctx.restore();
+                    }
+                    ctx.shadowBlur = 0;
+                    if (mode === 'pack' && isSelected) {
+                        ctx.strokeStyle = '#9333ea';
+                        ctx.lineWidth = 2.5;
+                        ctx.setLineDash([6, 4]);
+                        roundRectPath(ctx, item.x - s / 2 - 5, item.y - s / 2 - 5, s + 10, s + 10, 24);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+                    ctx.restore();
+                };
+
+                if (mode === 'single') {
+                    const first = items[0];
+                    const item = first.img ? first : { ...first, img: state.uploadedImg, dieCut: state.dieCutCanvas, x: state.x, y: state.y };
+                    drawSingleMagnet(item, 0, true);
+                } else {
+                    items.forEach((item, idx) => drawSingleMagnet(item, idx, idx === activeIndex));
+                }
+            }
+
+            /* =========================================================
+               6. ФИЗИКА ЖӘНЕ DRAG & DROP
+               ========================================================= */
+            let dragging = false, draggedStarIdx = -1, draggedStickerIdx = -1, draggedMagnetIdx = -1;
+            let dx = 0, dy = 0, dragStartPt = { x: 0, y: 0 };
+
+            function startSpringPhysicsLoop() {
+                if (springLoopId) cancelAnimationFrame(springLoopId);
+                const stiffness = 0.14;
+                const damping = 0.82;
+                const step = () => {
+                    const s = state.spring;
+                    if (!dragging || state.tab !== 'spring') {
+                        const forceX = -stiffness * s.bendX;
+                        const forceY = -stiffness * s.compressY;
+                        s.velX = (s.velX + forceX) * damping;
+                        s.velY = (s.velY + forceY) * damping;
+                        s.bendX += s.velX;
+                        s.compressY += s.velY;
+                    }
+                    if (state.tab === 'spring') {
+                        renderCanvas();
+                        springLoopId = requestAnimationFrame(step);
+                    } else {
+                        springLoopId = null;
+                    }
+                };
+                springLoopId = requestAnimationFrame(step);
+            }
+
+            function startStandLoopIfNeeded() {
+                if (animFrameId) {
+                    cancelAnimationFrame(animFrameId);
+                    animFrameId = null;
+                }
+                if (state.tab === 'stand' && state.stand.stars.length > 0) {
+                    const tick = (now) => {
+                        if (state.tab !== 'stand' || state.stand.stars.length === 0) return;
+                        renderCanvas(now);
+                        animFrameId = requestAnimationFrame(tick);
+                    };
+                    animFrameId = requestAnimationFrame(tick);
+                }
+            }
+
+            function animateCoupleMagnet() {
+                if (coupleLoopId) cancelAnimationFrame(coupleLoopId);
+                const target = state.kc.separated ? 1 : 0;
+                const step = () => {
+                    const diff = target - state.kc.sepProgress;
+                    if (Math.abs(diff) < 0.01) {
+                        state.kc.sepProgress = target;
+                        renderCanvas();
+                        coupleLoopId = null;
+                        return;
+                    }
+                    state.kc.sepProgress += diff * 0.16;
+                    renderCanvas();
+                    coupleLoopId = requestAnimationFrame(step);
+                };
+                coupleLoopId = requestAnimationFrame(step);
+            }
+
+            function getPt(e) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (e.clientX - rect.left) * (CW / Math.max(1, rect.width)),
+                    y: (e.clientY - rect.top) * (CH / Math.max(1, rect.height))
+                };
+            }
+
+            if (canvas) {
+                canvas.addEventListener('pointerdown', (e) => {
+                    if (state.tab === 'bracelet') return;
+                    const pt = getPt(e);
+                    dragStartPt = pt;
+
+                    if (state.tab === 'spring') {
+                        dragging = true;
+                        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                        return;
+                    }
+
+                    if (state.tab === 'badge') {
+                        dragging = true;
+                        dx = state.badge.offsetX - pt.x;
+                        dy = state.badge.offsetY - pt.y;
+                        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                        return;
+                    }
+
+                    if (state.tab === 'sticker') {
+                        if (state.sticker.mode === 'single') {
+                            dragging = true;
+                            dx = state.sticker.single.x - pt.x;
+                            dy = state.sticker.single.y - pt.y;
+                            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                            return;
+                        }
+                        for (let i = state.sticker.items.length - 1; i >= 0; i--) {
+                            const it = state.sticker.items[i];
+                            const half = (128 * it.scale) / 2 + 10;
+                            if (Math.abs(pt.x - it.x) <= half && Math.abs(pt.y - it.y) <= half) {
+                                state.sticker.activeIndex = i;
+                                draggedStickerIdx = i;
+                                dragging = true;
+                                dx = it.x - pt.x;
+                                dy = it.y - pt.y;
+                                try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+
+                    if (state.tab === 'magnet' && state.magnet.mode === 'pack') {
+                        for (let i = state.magnet.items.length - 1; i >= 0; i--) {
+                            const it = state.magnet.items[i];
+                            const half = (152 * it.scale) / 2 + 10;
+                            if (Math.abs(pt.x - it.x) <= half && Math.abs(pt.y - it.y) <= half) {
+                                state.magnet.activeIndex = i;
+                                draggedMagnetIdx = i;
+                                dragging = true;
+                                dx = it.x - pt.x;
+                                dy = it.y - pt.y;
+                                try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+
+                    if (state.tab === 'stand') {
+                        for (let i = state.stand.stars.length - 1; i >= 0; i--) {
+                            const st = state.stand.stars[i];
+                            if (Math.hypot(pt.x - st.x, pt.y - st.y) <= st.size + 12) {
+                                draggedStarIdx = i;
+                                dragging = true;
+                                dx = st.x - pt.x;
+                                dy = st.y - pt.y;
+                                try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                                return;
+                            }
+                        }
+                    }
+
+                    draggedStarIdx = -1;
+                    draggedStickerIdx = -1;
+                    draggedMagnetIdx = -1;
+                    dragging = true;
+                    dx = state.x - pt.x;
+                    dy = state.y - pt.y;
+                    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                });
+
+                canvas.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    const pt = getPt(e);
+                    if (state.tab === 'spring') {
+                        const deltaX = pt.x - dragStartPt.x;
+                        const deltaY = pt.y - dragStartPt.y;
+                        state.spring.bendX = Math.max(-95, Math.min(95, deltaX * 0.75));
+                        state.spring.compressY = Math.max(-35, Math.min(75, deltaY * 0.65));
+                        state.spring.velX = state.spring.bendX * 0.12;
+                        state.spring.velY = state.spring.compressY * 0.12;
+                        renderCanvas();
+                        return;
+                    }
+                    if (state.tab === 'badge') {
+                        const limit = 120 * state.scale;
+                        state.badge.offsetX = Math.max(-limit, Math.min(limit, pt.x + dx));
+                        state.badge.offsetY = Math.max(-limit, Math.min(limit, pt.y + dy));
+                    } else if (state.tab === 'sticker' && state.sticker.mode === 'single') {
+                        state.sticker.single.x = Math.max(60, Math.min(CW - 60, pt.x + dx));
+                        state.sticker.single.y = Math.max(60, Math.min(CH - 60, pt.y + dy));
+                    } else if (draggedStickerIdx >= 0 && state.sticker.items[draggedStickerIdx]) {
+                        const it = state.sticker.items[draggedStickerIdx];
+                        it.x = Math.max(48, Math.min(CW - 48, pt.x + dx));
+                        it.y = Math.max(54, Math.min(CH - 54, pt.y + dy));
+                    } else if (draggedMagnetIdx >= 0 && state.magnet.items[draggedMagnetIdx]) {
+                        const it = state.magnet.items[draggedMagnetIdx];
+                        it.x = Math.max(54, Math.min(CW - 54, pt.x + dx));
+                        it.y = Math.max(54, Math.min(CH - 54, pt.y + dy));
+                    } else if (draggedStarIdx >= 0 && state.stand.stars[draggedStarIdx]) {
+                        state.stand.stars[draggedStarIdx].x = Math.max(24, Math.min(CW - 24, pt.x + dx));
+                        state.stand.stars[draggedStarIdx].y = Math.max(24, Math.min(CH - 24, pt.y + dy));
+                    } else {
+                        state.x = Math.max(70, Math.min(CW - 70, pt.x + dx));
+                        state.y = Math.max(90, Math.min(CH - 100, pt.y + dy));
+                    }
+                    renderCanvas();
+                });
+
+                canvas.addEventListener('pointerup', () => {
+                    dragging = false;
+                    draggedStarIdx = -1;
+                    draggedStickerIdx = -1;
+                    draggedMagnetIdx = -1;
+                });
+
+                canvas.addEventListener('pointercancel', () => {
+                    dragging = false;
+                    draggedStarIdx = -1;
+                    draggedStickerIdx = -1;
+                    draggedMagnetIdx = -1;
+                });
+            }
+
+            /* =========================================================
+               7. БАПТАУЛАР ПАНЕЛІ МЕН КАЛЬКУЛЯТОР
+               ========================================================= */
+            function makeOptGroup(title, items, activeId, onPick) {
+                const block = document.createElement('div');
+                block.className = 'option-block';
+                block.innerHTML = `<div class="option-title"><span>${title}</span></div>`;
+                const grid = document.createElement('div');
+                grid.className = 'opt-grid';
+                items.forEach((it) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'opt-btn' + (it.id === activeId ? ' active' : '');
+                    const sub = it.price !== undefined ? (it.price > 0 ? `+${it.price} ₸` : '0 ₸') : '';
+                    btn.innerHTML = `${it.label}${sub ? `<span>${sub}</span>` : ''}`;
+                    btn.addEventListener('click', () => {
+                        onPick(it.id);
+                        renderOptionsAndPrice();
+                        renderCanvas();
+                        startStandLoopIfNeeded();
+                    });
+                    grid.appendChild(btn);
+                });
+                block.appendChild(grid);
+                return block;
+            }
+
+            function makeScaleSlider() {
+                if (state.tab === 'badge') {
+                    const b = document.createElement('div');
+                    b.className = 'option-block';
+                    b.innerHTML = `
+                        <div class="option-title"><span>Дизайнды кішірейту / үлкейту</span></div>
+                        <div class="range-wrap">
+                            <button type="button" id="badgeZoomOut" class="btn-pill" style="padding:4px 9px;">-</button>
+                            <input type="range" min="0.55" max="2.4" step="0.05" value="${state.badge.zoom}">
+                            <button type="button" id="badgeZoomIn" class="btn-pill" style="padding:4px 9px;">+</button>
+                            <span class="range-val">${Math.round(state.badge.zoom * 100)}%</span>
+                        </div>
+                    `;
+                    const inp = b.querySelector('input');
+                    const val = b.querySelector('.range-val');
+                    const applyZoom = (nextVal) => {
+                        const clamped = Math.max(0.55, Math.min(2.4, nextVal));
+                        state.badge.zoom = clamped;
+                        if (inp) inp.value = String(clamped);
+                        if (val) val.textContent = Math.round(clamped * 100) + '%';
+                        renderCanvas();
+                    };
+                    if (inp) inp.addEventListener('input', () => applyZoom(parseFloat(inp.value)));
+                    const outBtn = b.querySelector('#badgeZoomOut');
+                    const inBtn = b.querySelector('#badgeZoomIn');
+                    if (outBtn) outBtn.addEventListener('click', () => applyZoom(state.badge.zoom - 0.15));
+                    if (inBtn) inBtn.addEventListener('click', () => applyZoom(state.badge.zoom + 0.15));
+                    return b;
+                }
+
+                const isStickerPack = state.tab === 'sticker' && state.sticker.mode === 'pack';
+                const isStickerSingle = state.tab === 'sticker' && state.sticker.mode === 'single';
+                const activeItem = isStickerPack ? state.sticker.items[state.sticker.activeIndex] : null;
+                const currentScale = isStickerPack
+                    ? (activeItem ? activeItem.scale : 0.68)
+                    : (isStickerSingle ? state.sticker.single.scale : state.scale);
+
+                const b = document.createElement('div');
+                b.className = 'option-block';
+                b.innerHTML = `
+                    <div class="option-title"><span>${isStickerPack ? `Стикер #${state.sticker.activeIndex + 1} өлшемі` : 'Өлшемі: Кішірейту / Үлкейту'}</span></div>
+                    <div class="range-wrap">
+                        <span>-</span>
+                        <input type="range" min="0.45" max="1.7" step="0.05" value="${currentScale}">
+                        <span>+</span>
+                        <span class="range-val">${Math.round(currentScale * 100)}%</span>
+                    </div>
+                `;
+                const inp = b.querySelector('input');
+                const val = b.querySelector('.range-val');
+                if (inp) {
+                    inp.addEventListener('input', () => {
+                        const v = parseFloat(inp.value);
+                        if (isStickerPack && activeItem) activeItem.scale = v;
+                        else if (isStickerSingle) state.sticker.single.scale = v;
+                        else state.scale = v;
+                        if (val) val.textContent = Math.round(v * 100) + '%';
+                        renderCanvas();
+                    });
+                }
+                return b;
+            }
+
+            function renderToolbar() {
+                const box = document.getElementById('stageExtraBtns');
+                if (!box) return;
+                box.innerHTML = '';
+                if (state.tab === 'keychain') {
+                    const lamp = document.createElement('button');
+                    lamp.type = 'button';
+                    lamp.className = 'btn-pill ' + (state.kc.lampOn ? 'lamp-on' : 'lamp-off');
+                    lamp.textContent = state.kc.lampOn ? 'Шамды сөндіру' : 'Шамды қосу';
+                    lamp.addEventListener('click', () => { state.kc.lampOn = !state.kc.lampOn; renderToolbar(); renderCanvas(); });
+                    box.appendChild(lamp);
+
+                    if (state.kc.mode === 'couple') {
+                        const sepBtn = document.createElement('button');
+                        sepBtn.type = 'button';
+                        sepBtn.className = 'btn-pill ' + (state.kc.separated ? 'active' : '');
+                        sepBtn.textContent = state.kc.separated ? 'Магнит жұлдызды біріктіру' : 'Магнит жұлдызды ажырату';
+                        sepBtn.addEventListener('click', () => {
+                            state.kc.separated = !state.kc.separated;
+                            renderToolbar();
+                            animateCoupleMagnet();
+                        });
+                        box.appendChild(sepBtn);
+                    }
+                } else if (state.tab === 'stand') {
+                    const lamp = document.createElement('button');
+                    lamp.type = 'button';
+                    lamp.className = 'btn-pill ' + (state.stand.darkMode ? 'lamp-off' : 'lamp-on');
+                    lamp.textContent = state.stand.darkMode ? 'Жарық режим' : 'Қараңғы режим';
+                    lamp.addEventListener('click', () => { state.stand.darkMode = !state.stand.darkMode; renderToolbar(); renderCanvas(); });
+                    box.appendChild(lamp);
+                } else if (state.tab === 'sticker') {
+                    DATA.sticker.bgs.forEach((bg) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'btn-pill' + (state.sticker.bg === bg.id ? ' active' : '');
+                        b.textContent = bg.label;
+                        b.addEventListener('click', () => { state.sticker.bg = bg.id; renderToolbar(); renderCanvas(); });
+                        box.appendChild(b);
+                    });
+                } else if (state.tab === 'badge') {
+                    const resetBtn = document.createElement('button');
+                    resetBtn.type = 'button';
+                    resetBtn.className = 'btn-pill';
+                    resetBtn.textContent = '↺ Ортаға қайтару';
+                    resetBtn.addEventListener('click', () => {
+                        state.badge.offsetX = 0;
+                        state.badge.offsetY = 0;
+                        renderCanvas();
+                        showToast('Дизайн ортаға қайтарылды');
+                    });
+                    box.appendChild(resetBtn);
+                } else if (state.tab === 'magnet') {
+                    DATA.magnet.fridges.forEach((f) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'btn-pill' + (state.magnet.fridge === f.id ? ' active' : '');
+                        b.textContent = f.label;
+                        b.addEventListener('click', () => { state.magnet.fridge = f.id; renderToolbar(); renderCanvas(); });
+                        box.appendChild(b);
+                    });
+                }
+            }
+
+            function renderOptionsAndPrice() {
+                try {
+                    const root = document.getElementById('optionsContainer');
+                    const list = document.getElementById('priceBreakdown');
+                    const totalEl = document.getElementById('totalPriceValue');
+                    if (!root || !list || !totalEl) return;
+
+                    root.innerHTML = '';
+                    list.innerHTML = '';
+                    let total = 0;
+                    const rows = [];
+
+                    if (state.tab === 'keychain') {
+                        const d = DATA.keychain;
+                        root.appendChild(makeOptGroup('Брелок режимі', d.modes, state.kc.mode, (id) => {
+                            state.kc.mode = id;
+                            renderToolbar();
+                            if (id === 'couple') state.kc.sepProgress = state.kc.separated ? 1 : 0;
+                        }));
+
+                        if (state.kc.mode === 'couple') {
+                            const upBlock = document.createElement('div');
+                            upBlock.className = 'option-block';
+                            upBlock.innerHTML = `<div class="option-title"><span>Жұп брелок дизайндарын жүктеу</span></div>`;
+                            const upGrid = document.createElement('div');
+                            upGrid.className = 'opt-grid';
+
+                            const makeCoupleUploadBtn = (side, label, currentName) => {
+                                const wrap = document.createElement('div');
+                                const input = document.createElement('input');
+                                input.type = 'file';
+                                input.accept = 'image/*';
+                                input.hidden = true;
+
+                                const btn = document.createElement('button');
+                                btn.type = 'button';
+                                btn.className = 'opt-btn' + (currentName ? ' active' : '');
+                                btn.style.width = '100%';
+                                btn.innerHTML = `${label}<span>${currentName ? currentName : 'Сурет таңдау'}</span>`;
+                                btn.addEventListener('click', () => input.click());
+
+                                input.addEventListener('change', (ev) => {
+                                    const file = ev.target.files && ev.target.files[0];
+                                    if (!file) return;
+                                    const reader = new FileReader();
+                                    reader.onload = (rEv) => {
+                                        const img = new Image();
+                                        img.onload = () => {
+                                            if (side === 'left') {
+                                                state.kc.leftImg = img;
+                                                state.kc.leftName = file.name;
+                                                state.kc.leftDieCut = buildDieCutSilhouette(img, 11);
+                                                showToast('1-дизайн (сол жақ) жүктелді!');
+                                            } else {
+                                                state.kc.rightImg = img;
+                                                state.kc.rightName = file.name;
+                                                state.kc.rightDieCut = buildDieCutSilhouette(img, 11);
+                                                showToast('2-дизайн (оң жақ) жүктелді!');
+                                            }
+                                            renderOptionsAndPrice();
+                                            renderCanvas();
+                                        };
+                                        img.src = rEv.target.result;
+                                    };
+                                    reader.readAsDataURL(file);
+                                    input.value = '';
+                                });
+
+                                wrap.appendChild(input);
+                                wrap.appendChild(btn);
+                                return wrap;
+                            };
+
+                            upGrid.appendChild(makeCoupleUploadBtn('left', '1-дизайн (сол жақ)', state.kc.leftName));
+                            upGrid.appendChild(makeCoupleUploadBtn('right', '2-дизайн (оң жақ)', state.kc.rightName));
+                            upBlock.appendChild(upGrid);
+                            root.appendChild(upBlock);
+                        }
+
+                        root.appendChild(makeOptGroup('Пішін', d.shapes, state.kc.shape, (id) => state.kc.shape = id));
+                        root.appendChild(makeOptGroup('Үстіндегі темір (шынжырмен)', d.chains, state.kc.chain, (id) => state.kc.chain = id));
+                        root.appendChild(makeOptGroup('Салпыншақтар (астында)', d.charms, state.kc.charm, (id) => state.kc.charm = id));
+                        root.appendChild(makeOptGroup('Жанатын аксессуарлар (астында)', d.glowItems, state.kc.glowItem, (id) => state.kc.glowItem = id));
+
+                        if (state.kc.glowItem !== 'none') {
+                            const cb = document.createElement('div');
+                            cb.className = 'option-block';
+                            cb.innerHTML = '<div class="option-title"><span>Жанатын аксессуар түсі</span></div>';
+                            const row = document.createElement('div');
+                            row.className = 'swatch-row';
+                            d.glowColors.forEach((c) => {
+                                const sw = document.createElement('button');
+                                sw.type = 'button';
+                                sw.className = 'swatch-btn' + (state.kc.glowColor === c.id ? ' active' : '');
+                                sw.style.background = c.id;
+                                sw.title = c.label;
+                                sw.addEventListener('click', () => { state.kc.glowColor = c.id; renderOptionsAndPrice(); renderCanvas(); });
+                                row.appendChild(sw);
+                            });
+                            cb.appendChild(row);
+                            root.appendChild(cb);
+                        }
+
+                        const isCouple = state.kc.mode === 'couple';
+                        total = isCouple ? d.coupleBasePrice : d.basePrice;
+                        rows.push([
+                            isCouple ? 'База (Жұп брелок + магнит жұлдыз)' : 'База (Плюшевый брелок)',
+                            formatPrice(total)
+                        ]);
+                        [
+                            d.shapes.find((x) => x.id === state.kc.shape),
+                            d.chains.find((x) => x.id === state.kc.chain),
+                            d.charms.find((x) => x.id === state.kc.charm),
+                            d.glowItems.find((x) => x.id === state.kc.glowItem)
+                        ].forEach((o) => {
+                            if (o && o.price > 0) { total += o.price; rows.push([o.label, '+' + formatPrice(o.price)]); }
+                        });
+                    } else if (state.tab === 'sticker') {
+                        const d = DATA.sticker;
+                        ensureStickerPack(state.sticker.packCount);
+
+                        const modeBlock = document.createElement('div');
+                        modeBlock.className = 'option-block';
+                        modeBlock.innerHTML = `<div class="option-title"><span>Стикер режимі</span></div>`;
+                        const modeGrid = document.createElement('div');
+                        modeGrid.className = 'opt-grid';
+                        [
+                            { id: 'single', label: 'Жеке стикер', sub: '300 ₸' },
+                            { id: 'pack', label: 'Стикер жинақ', sub: '700–1 400 ₸' }
+                        ].forEach((m) => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'opt-btn' + (state.sticker.mode === m.id ? ' active' : '');
+                            btn.innerHTML = `${m.label}<span>${m.sub}</span>`;
+                            btn.addEventListener('click', () => {
+                                state.sticker.mode = m.id;
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                            });
+                            modeGrid.appendChild(btn);
+                        });
+                        modeBlock.appendChild(modeGrid);
+                        root.appendChild(modeBlock);
+
+                        if (state.sticker.mode === 'pack') {
+                            const countBlock = document.createElement('div');
+                            countBlock.className = 'option-block';
+                            countBlock.innerHTML = `<div class="option-title"><span>Жиынтықтағы стикер саны (5–10)</span></div>`;
+                            const countRow = document.createElement('div');
+                            countRow.className = 'slot-row';
+                            for (let n = d.minPack; n <= d.maxPack; n++) {
+                                const btn = document.createElement('button');
+                                btn.type = 'button';
+                                btn.className = 'btn-pill' + (state.sticker.packCount === n ? ' active' : '');
+                                btn.textContent = `${n}`;
+                                btn.addEventListener('click', () => {
+                                    ensureStickerPack(n);
+                                    renderOptionsAndPrice();
+                                    renderCanvas();
+                                });
+                                countRow.appendChild(btn);
+                            }
+                            countBlock.appendChild(countRow);
+                            root.appendChild(countBlock);
+                        }
+
+                        root.appendChild(makeOptGroup('Қағаз / пленка түрі (барлығы бетіне түседі)', d.papers, state.sticker.paper, (id) => state.sticker.paper = id));
+
+                        if (state.sticker.mode === 'pack') {
+                            const listBlock = document.createElement('div');
+                            listBlock.className = 'option-block';
+                            listBlock.innerHTML = `<div class="option-title"><span>Стикерлер тізімі (${state.sticker.items.length}/${d.maxPack})</span></div>`;
+                            const listEl = document.createElement('div');
+                            listEl.className = 'sticker-list';
+
+                            state.sticker.items.forEach((it, idx) => {
+                                const row = document.createElement('div');
+                                row.className = 'sticker-item' + (idx === state.sticker.activeIndex ? ' active' : '');
+
+                                const pickBtn = document.createElement('button');
+                                pickBtn.type = 'button';
+                                pickBtn.className = 'sticker-item-meta';
+                                const thumbHtml = it.dataUrl
+                                    ? `<img class="sticker-thumb" src="${it.dataUrl}" alt="${it.name}">`
+                                    : `<span class="sticker-thumb" style="display:inline-flex;align-items:center;justify-content:center;background:#2e1065;font-size:10px;">#${idx + 1}</span>`;
+                                pickBtn.innerHTML = `${thumbHtml}<span class="sticker-name">${it.name}</span>`;
+                                pickBtn.addEventListener('click', () => {
+                                    state.sticker.activeIndex = idx;
+                                    renderOptionsAndPrice();
+                                    renderCanvas();
+                                });
+
+                                const clrBtn = document.createElement('button');
+                                clrBtn.type = 'button';
+                                clrBtn.className = 'btn-pill danger';
+                                clrBtn.style.padding = '4px 8px';
+                                clrBtn.style.fontSize = '11px';
+                                clrBtn.textContent = '✕';
+                                clrBtn.addEventListener('click', () => {
+                                    it.img = null;
+                                    it.dieCut = null;
+                                    it.dataUrl = '';
+                                    it.name = `Стикер #${idx + 1}`;
+                                    renderOptionsAndPrice();
+                                    renderCanvas();
+                                });
+
+                                row.appendChild(pickBtn);
+                                row.appendChild(clrBtn);
+                                listEl.appendChild(row);
+                            });
+
+                            listBlock.appendChild(listEl);
+                            root.appendChild(listBlock);
+                        }
+
+                        const p = d.papers.find((x) => x.id === state.sticker.paper) || d.papers[0];
+                        if (state.sticker.mode === 'single') {
+                            total = d.singleBasePrice + p.price;
+                            rows.push(['Жеке стикер', formatPrice(d.singleBasePrice)]);
+                        } else {
+                            const packCost = d.packPrices[state.sticker.packCount] || 700;
+                            total = packCost + p.price;
+                            rows.push([`Стикер жинақ (${state.sticker.packCount} дана)`, formatPrice(packCost)]);
+                        }
+                        rows.push([`Қағаз: ${p.label}`, '+' + formatPrice(p.price)]);
+                    } else if (state.tab === 'stand') {
+                        const d = DATA.stand;
+                        root.appendChild(makeOptGroup('Ромб стойка (7×7 см)', d.frames, state.stand.frame, (id) => state.stand.frame = id));
+
+                        const starBlock = document.createElement('div');
+                        starBlock.className = 'option-block';
+                        starBlock.innerHTML = `<div class="option-title"><span>Жарқырайтын жұлдыз қосу (жиынтығы 3 500 ₸)</span></div>`;
+                        const sGrid = document.createElement('div');
+                        sGrid.className = 'opt-grid';
+                        d.starColors.forEach((sc) => {
+                            const sb = document.createElement('button');
+                            sb.type = 'button';
+                            sb.className = 'opt-btn';
+                            sb.innerHTML = `${sc.label}<span>+ Қосу</span>`;
+                            sb.addEventListener('click', () => {
+                                const count = state.stand.stars.length;
+                                state.stand.stars.push({
+                                    x: count % 2 === 0 ? 76 : CW - 76,
+                                    y: 120 + ((count * 44) % 210),
+                                    color: sc.id,
+                                    label: sc.label,
+                                    size: 20
+                                });
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                                startStandLoopIfNeeded();
+                                showToast(`${sc.label} жұлдыз қосылды!`);
+                            });
+                            sGrid.appendChild(sb);
+                        });
+                        starBlock.appendChild(sGrid);
+
+                        if (state.stand.stars.length > 0) {
+                            const clrBtn = document.createElement('button');
+                            clrBtn.type = 'button';
+                            clrBtn.className = 'btn-pill danger';
+                            clrBtn.style.marginTop = '10px';
+                            clrBtn.style.width = '100%';
+                            clrBtn.textContent = `✕ Жұлдыздарды тазалау (${state.stand.stars.length})`;
+                            clrBtn.addEventListener('click', () => {
+                                state.stand.stars = [];
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                                startStandLoopIfNeeded();
+                            });
+                            starBlock.appendChild(clrBtn);
+                        }
+                        root.appendChild(starBlock);
+
+                        const hasStars = state.stand.stars.length > 0;
+                        total = hasStars ? d.withStarsPrice : d.basePrice;
+                        rows.push(['Қарапайым ромб стойка (7×7 см)', formatPrice(d.basePrice)]);
+                        if (hasStars) {
+                            rows.push([`Жарқырайтын жұлдыздар (${state.stand.stars.length} дана)`, '+' + formatPrice(d.withStarsPrice - d.basePrice)]);
+                        }
+                    } else if (state.tab === 'spring') {
+                        const d = DATA.spring;
+                        root.appendChild(makeOptGroup('Серіппе түрі', d.types, state.spring.type, (id) => state.spring.type = id));
+                        if (state.spring.type === 'stand') {
+                            root.appendChild(makeOptGroup('Орналасуы', d.modes, state.spring.mode, (id) => state.spring.mode = id));
+                        }
+                        const t = d.types.find((x) => x.id === state.spring.type) || d.types[0];
+                        total = d.basePrice + t.price;
+                        rows.push(['Серіппе базасы', formatPrice(d.basePrice)]);
+                        if (t.price > 0) rows.push([t.label, '+' + formatPrice(t.price)]);
+                    } else if (state.tab === 'badge') {
+                        const d = DATA.badge;
+                        root.appendChild(makeOptGroup('Қорғаныс қабық түрі', d.coatings, state.badge.coating, (id) => state.badge.coating = id));
+                        const c = d.coatings.find((x) => x.id === state.badge.coating) || d.coatings[0];
+                        total = d.basePrice + c.price;
+                        rows.push(['Төс белгі', formatPrice(d.basePrice)]);
+                        if (c.price > 0) rows.push([c.label, '+' + formatPrice(c.price)]);
+                    } else if (state.tab === 'bracelet') {
+                        const b = document.createElement('div');
+                        b.className = 'option-block';
+                        b.innerHTML = `<div class="option-title"><span>Дизайн саны (1–5)</span></div>`;
+                        const slotRow = document.createElement('div');
+                        slotRow.className = 'slot-row';
+                        for (let n = 1; n <= 5; n++) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn-pill' + (state.bracelet.slots === n ? ' active' : '');
+                            btn.textContent = `${n} дизайн`;
+                            btn.addEventListener('click', () => {
+                                state.bracelet.slots = n;
+                                if (state.bracelet.activeSlot >= n) state.bracelet.activeSlot = n - 1;
+                                renderOptionsAndPrice(); renderCanvas();
+                            });
+                            slotRow.appendChild(btn);
+                        }
+                        b.appendChild(slotRow);
+
+                        const pickRow = document.createElement('div');
+                        pickRow.className = 'slot-row';
+                        for (let i = 0; i < state.bracelet.slots; i++) {
+                            const p = document.createElement('button');
+                            p.type = 'button';
+                            p.className = 'btn-pill' + (state.bracelet.activeSlot === i ? ' active' : '');
+                            p.textContent = `#${i + 1}`;
+                            p.addEventListener('click', () => { state.bracelet.activeSlot = i; renderOptionsAndPrice(); renderCanvas(); });
+                            pickRow.appendChild(p);
+                        }
+                        b.appendChild(pickRow);
+                        root.appendChild(b);
+
+                        total = DATA.bracelet.basePrice + state.bracelet.slots * DATA.bracelet.slotPrice;
+                        rows.push(['Ақ иілгіш білезік', formatPrice(DATA.bracelet.basePrice)]);
+                        rows.push([`Дизайндар (${state.bracelet.slots})`, '+' + formatPrice(state.bracelet.slots * DATA.bracelet.slotPrice)]);
+                    } else if (state.tab === 'magnet') {
+                        const d = DATA.magnet;
+                        const modeBlock = document.createElement('div');
+                        modeBlock.className = 'option-block';
+                        modeBlock.innerHTML = `<div class="option-title"><span>Магнит режимі</span></div>`;
+                        const modeGrid = document.createElement('div');
+                        modeGrid.className = 'opt-grid';
+                        [
+                            { id: 'single', label: 'Жеке магнит', sub: '600 ₸' },
+                            { id: 'pack', label: 'Магнит жинақ (4)', sub: '2 400 ₸' }
+                        ].forEach((m) => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'opt-btn' + (state.magnet.mode === m.id ? ' active' : '');
+                            btn.innerHTML = `${m.label}<span>${m.sub}</span>`;
+                            btn.addEventListener('click', () => {
+                                state.magnet.mode = m.id;
+                                renderOptionsAndPrice();
+                                renderCanvas();
+                            });
+                            modeGrid.appendChild(btn);
+                        });
+                        modeBlock.appendChild(modeGrid);
+                        root.appendChild(modeBlock);
+
+                        if (state.magnet.mode === 'pack') {
+                            const slotBlock = document.createElement('div');
+                            slotBlock.className = 'option-block';
+                            slotBlock.innerHTML = `<div class="option-title"><span>Жинақтағы магнитті таңдау (1–4)</span></div>`;
+                            const slotRow = document.createElement('div');
+                            slotRow.className = 'slot-row';
+                            for (let i = 0; i < 4; i++) {
+                                const btn = document.createElement('button');
+                                btn.type = 'button';
+                                btn.className = 'btn-pill' + (state.magnet.activeIndex === i ? ' active' : '');
+                                btn.textContent = `Магнит #${i + 1}`;
+                                btn.addEventListener('click', () => {
+                                    state.magnet.activeIndex = i;
+                                    renderOptionsAndPrice();
+                                    renderCanvas();
+                                });
+                                slotRow.appendChild(btn);
+                            }
+                            slotBlock.appendChild(slotRow);
+                            root.appendChild(slotBlock);
+                            total = d.packPrice;
+                            rows.push(['Магнит жинақ (4 дизайн)', formatPrice(d.packPrice)]);
+                        } else {
+                            total = d.singlePrice;
+                            rows.push(['Жеке магнит', formatPrice(d.singlePrice)]);
+                        }
+                    }
+
+                    root.appendChild(makeScaleSlider());
+                    rows.forEach(([k, v]) => {
+                        const r = document.createElement('div');
+                        r.className = 'price-row';
+                        r.innerHTML = `<span>${k}</span><strong>${v}</strong>`;
+                        list.appendChild(r);
+                    });
+                    totalEl.textContent = formatPrice(total);
+                } catch (err) {
+                    console.error('Options render error:', err);
+                }
+            }
+
+            /* =========================================================
+               8. ҚАУІПСІЗ ІСКЕ ҚОСУ (TRY/CATCH) ЖӘНЕ ЭКСПОРТ
+               ========================================================= */
+            function initApp() {
+                try {
+                    ensureStickerPack(state.sticker.packCount);
+
+                    const noteEl = document.getElementById('clientNoteInput');
+                    if (noteEl) {
+                        noteEl.addEventListener('input', () => { state.clientNote = noteEl.value; });
+                    }
+
+                    const uploadInput = document.getElementById('designUpload');
+                    const uploadBtn = document.getElementById('uploadTriggerBtn');
+                    const clearBtn = document.getElementById('clearDesignBtn');
+                    const statusEl = document.getElementById('uploadStatus');
+
+                    if (uploadBtn && uploadInput) {
+                        uploadBtn.addEventListener('click', () => {
+                            uploadInput.multiple = (state.tab === 'sticker' && state.sticker.mode === 'pack');
+                            uploadInput.click();
+                        });
+
+                        uploadInput.addEventListener('change', (e) => {
+                            const files = Array.from(e.target.files || []);
+                            if (!files.length) return;
+
+                            if (state.tab === 'sticker' && state.sticker.mode === 'pack') {
+                                ensureStickerPack(state.sticker.packCount);
+                                const remaining = DATA.sticker.maxPack - state.sticker.activeIndex;
+                                const batch = files.slice(0, Math.max(1, remaining));
+                                let loaded = 0;
+
+                                batch.forEach((file, offset) => {
+                                    const slotIdx = Math.min(DATA.sticker.maxPack - 1, state.sticker.activeIndex + offset);
+                                    const reader = new FileReader();
+                                    reader.onload = (ev) => {
+                                        const img = new Image();
+                                        img.onload = () => {
+                                            if (slotIdx >= state.sticker.items.length) {
+                                                ensureStickerPack(slotIdx + 1);
+                                            }
+                                            const item = state.sticker.items[slotIdx];
+                                            item.img = img;
+                                            item.dieCut = buildDieCutSilhouette(img, 9);
+                                            item.name = file.name;
+                                            item.dataUrl = ev.target.result;
+                                            loaded += 1;
+                                            if (statusEl) statusEl.textContent = `${loaded} стикер жүктелді`;
+                                            renderOptionsAndPrice();
+                                            renderCanvas();
+                                        };
+                                        img.src = ev.target.result;
+                                    };
+                                    reader.readAsDataURL(file);
+                                });
+                                showToast(`${batch.length} стикер жүктелуде...`);
+                            } else {
+                                const file = files[0];
+                                const reader = new FileReader();
+                                reader.onload = (ev) => {
+                                    const img = new Image();
+                                    img.onload = () => {
+                                        if (state.tab === 'bracelet') {
+                                            const idx = state.bracelet.activeSlot;
+                                            state.bracelet.images[idx] = img;
+                                            state.bracelet.names[idx] = file.name;
+                                            showToast(`#${idx + 1} слотқа сурет қосылды!`);
+                                        } else if (state.tab === 'sticker' && state.sticker.mode === 'single') {
+                                            state.sticker.single.img = img;
+                                            state.sticker.single.dieCut = buildDieCutSilhouette(img, 10);
+                                            state.sticker.single.name = file.name;
+                                            state.sticker.single.dataUrl = ev.target.result;
+                                            state.uploadedImg = img;
+                                            state.dieCutCanvas = buildDieCutSilhouette(img, 11);
+                                            state.uploadedName = file.name;
+                                            if (clearBtn) clearBtn.style.display = 'inline-flex';
+                                            if (statusEl) statusEl.textContent = file.name;
+                                            showToast('Жеке стикер жүктелді!');
+                                        } else if (state.tab === 'magnet' && state.magnet.mode === 'pack') {
+                                            const idx = state.magnet.activeIndex;
+                                            state.magnet.items[idx].img = img;
+                                            state.magnet.items[idx].dieCut = buildDieCutSilhouette(img, 10);
+                                            state.magnet.items[idx].name = file.name;
+                                            state.magnet.items[idx].dataUrl = ev.target.result;
+                                            showToast(`Магнит #${idx + 1} жүктелді!`);
+                                        } else {
+                                            state.uploadedImg = img;
+                                            state.uploadedName = file.name;
+                                            state.dieCutCanvas = buildDieCutSilhouette(img, 11);
+                                            if (state.tab === 'magnet') {
+                                                state.magnet.items[0].img = img;
+                                                state.magnet.items[0].dieCut = buildDieCutSilhouette(img, 10);
+                                                state.magnet.items[0].name = file.name;
+                                            }
+                                            if (state.tab === 'badge') {
+                                                state.badge.offsetX = 0;
+                                                state.badge.offsetY = 0;
+                                                state.badge.zoom = 1.0;
+                                            }
+                                            if (clearBtn) clearBtn.style.display = 'inline-flex';
+                                            if (statusEl) statusEl.textContent = file.name;
+                                            showToast('Дизайн жүктелді!');
+                                        }
+                                        renderOptionsAndPrice();
+                                        renderCanvas();
+                                    };
+                                    img.src = ev.target.result;
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                            uploadInput.value = '';
+                        });
+                    }
+
+                    if (clearBtn) {
+                        clearBtn.addEventListener('click', () => {
+                            state.uploadedImg = null;
+                            state.dieCutCanvas = null;
+                            state.uploadedName = '';
+                            state.badge.offsetX = 0;
+                            state.badge.offsetY = 0;
+                            clearBtn.style.display = 'none';
+                            if (statusEl) statusEl.textContent = '';
+                            renderCanvas();
+                        });
+                    }
+
+                    document.querySelectorAll('.tab-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const nextTab = btn.dataset.tab;
+                            if (!DATA[nextTab]) return;
+                            state.tab = nextTab;
+                            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            state.x = CW / 2;
+                            state.y = state.tab === 'keychain' ? 215 : 230;
+
+                            const titleEl = document.getElementById('stageTitle');
+                            const hintEl = document.getElementById('stageHint');
+                            const fileEl = document.getElementById('exportFileHint');
+                            if (titleEl) titleEl.textContent = DATA[state.tab].title;
+                            if (hintEl) hintEl.textContent = DATA[state.tab].hint;
+                            if (fileEl) fileEl.textContent = 'Файл: ' + DATA[state.tab].fileName;
+
+                            renderToolbar();
+                            renderOptionsAndPrice();
+                            renderCanvas();
+                            startStandLoopIfNeeded();
+                            if (state.tab === 'spring') startSpringPhysicsLoop();
+                        });
+                    });
+
+                    const dlBtn = document.getElementById('downloadPngBtn');
+                    if (dlBtn && canvas) {
+                        dlBtn.addEventListener('click', () => {
+                            try {
+                                renderCanvas();
+                                const link = document.createElement('a');
+                                link.download = DATA[state.tab].fileName;
+                                link.href = canvas.toDataURL('image/png');
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                                showToast('PNG сурет жүктелді!');
+                            } catch (err) {
+                                showToast('PNG жүктеу мүмкін болмады');
+                            }
+                        });
+                    }
+
+                    const copyBtn = document.getElementById('copyOrderBtn');
+                    if (copyBtn) {
+                        copyBtn.addEventListener('click', () => {
+                            try {
+                                const totalEl = document.getElementById('totalPriceValue');
+                                const total = totalEl ? totalEl.textContent : '';
+                                const note = (state.clientNote || '').trim();
+                                const lines = [
+                                    '✨ Nuraline animations merch studio — Тапсырыс',
+                                    `• Бөлім: ${DATA[state.tab].title}`
+                                ];
+
+                                if (state.tab === 'keychain' && state.kc.mode === 'couple') {
+                                    lines.push('• Режим: Жұп брелок (2 дизайн + ортасындағы магнитті ақ жұлдыз)');
+                                    lines.push(`• 1-дизайн (сол жақ): ${state.kc.leftName || 'Үлгі дизайн'}`);
+                                    lines.push(`• 2-дизайн (оң жақ): ${state.kc.rightName || 'Үлгі дизайн'}`);
+                                    const charmObj = DATA.keychain.charms.find((c) => c.id === state.kc.charm);
+                                    const chainObj = DATA.keychain.chains.find((c) => c.id === state.kc.chain);
+                                    if (chainObj) lines.push(`• Үстіндегі темір: ${chainObj.label}`);
+                                    if (charmObj && charmObj.id !== 'none') lines.push(`• Астындағы салпыншақ: ${charmObj.label}`);
+                                } else if (state.tab === 'sticker') {
+                                    const paperObj = DATA.sticker.papers.find((p) => p.id === state.sticker.paper);
+                                    if (state.sticker.mode === 'single') {
+                                        lines.push(`• Режим: Жеке стикер (${state.sticker.single.img ? state.sticker.single.name : 'Үлгі'})`);
+                                    } else {
+                                        const names = state.sticker.items.map((it, i) => it.img ? `#${i + 1}:${it.name}` : `#${i + 1}:үлгі`).join(', ');
+                                        lines.push(`• Режим: Стикер жинақ (${state.sticker.packCount} дана: ${names})`);
+                                    }
+                                    lines.push(`• Қағаз түрі: ${paperObj ? paperObj.label : state.sticker.paper}`);
+                                } else if (state.tab === 'magnet') {
+                                    if (state.magnet.mode === 'single') {
+                                        lines.push(`• Режим: Жеке магнит (${state.uploadedName || 'Үлгі дизайн'})`);
+                                    } else {
+                                        const names = state.magnet.items.map((it, i) => it.img ? `#${i + 1}:${it.name}` : `#${i + 1}:үлгі`).join(', ');
+                                        lines.push(`• Режим: Магнит жинақ (4 дана: ${names})`);
+                                    }
+                                } else if (state.tab === 'badge') {
+                                    const coatObj = DATA.badge.coatings.find((c) => c.id === state.badge.coating);
+                                    lines.push(`• Дизайн: ${state.uploadedName || 'Үлгі дизайн'}`);
+                                    lines.push(`• Қабық түрі: ${coatObj ? coatObj.label : state.badge.coating}`);
+                                    lines.push(`• Орналасуы: X=${Math.round(state.badge.offsetX)}px, Y=${Math.round(state.badge.offsetY)}px, Масштаб=${Math.round(state.badge.zoom * 100)}%`);
+                                } else {
+                                    lines.push(`• Дизайн: ${state.uploadedName || 'Үлгі дизайн'}`);
+                                    lines.push(`• Өлшемі: ${Math.round(state.scale * 100)}%`);
+                                }
+
+                                if (state.tab === 'stand' && state.stand.stars.length > 0) {
+                                    lines.push(`• Жарқырайтын жұлдыздар: ${state.stand.stars.length} дана`);
+                                }
+                                lines.push(`• Жалпы баға: ${total}`);
+                                if (note) lines.push(`• Клиент ескертпесі: ${note}`);
+
+                                const text = lines.join('\n');
+                                const ta = document.createElement('textarea');
+                                ta.value = text;
+                                ta.style.position = 'fixed';
+                                ta.style.opacity = '0';
+                                document.body.appendChild(ta);
+                                ta.select();
+                                try {
+                                    document.execCommand('copy');
+                                    showToast('Тапсырыс мәтіні көшірілді!');
+                                } catch (err) {
+                                    showToast('Көшіру мүмкін болмады');
+                                }
+                                document.body.removeChild(ta);
+                            } catch (err) {
+                                showToast('Тапсырыс мәтінін құрастыру қатесі');
+                            }
+                        });
+                    }
+
+                    renderToolbar();
+                    renderOptionsAndPrice();
+                    renderCanvas();
+                    startStandLoopIfNeeded();
+                    if (state.tab === 'spring') startSpringPhysicsLoop();
+                } catch (err) {
+                    showToast('Қосымшаны іске қосу кезінде қате шықты');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
